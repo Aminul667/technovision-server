@@ -1,0 +1,511 @@
+[
+  {
+    "title": "Apple iPhone 13",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "isBestSelling": true,
+    "description": "<p>The iPhone 13 pairs the A15 Bionic chip with a bright 6.1-inch Super Retina XDR display and an advanced dual-camera system. Every unit is fully tested, data-wiped and graded before dispatch.</p><ul><li>A15 Bionic chip</li><li>6.1-inch Super Retina XDR display</li><li>12MP dual camera with Cinematic mode</li><li>5G capable, Face ID</li></ul>",
+    "tags": [
+      "iphone",
+      "apple",
+      "5g",
+      "smartphone"
+    ],
+    "variants": [
+      {
+        "sku": "TV-IP13-128-MID-VG",
+        "model": "iPhone 13",
+        "color": "Midnight",
+        "storage": "128GB",
+        "screenSize": "6.1\"",
+        "processor": "A15 Bionic",
+        "condition": "VeryGood",
+        "price": 379,
+        "stock": 8,
+        "images": [
+          "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=80",
+          "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-IP13-128-STL-GD",
+        "model": "iPhone 13",
+        "color": "Starlight",
+        "storage": "128GB",
+        "screenSize": "6.1\"",
+        "processor": "A15 Bionic",
+        "condition": "Good",
+        "price": 349,
+        "stock": 5,
+        "images": [
+          "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-IP13-256-BLU-VG",
+        "model": "iPhone 13",
+        "color": "Blue",
+        "storage": "256GB",
+        "screenSize": "6.1\"",
+        "processor": "A15 Bionic",
+        "condition": "VeryGood",
+        "price": 429,
+        "stock": 4,
+        "images": [
+          "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Apple iPhone 14 Pro",
+    "brand": "Apple",
+    "category": "Smartphones",
+    "isNewArrival": true,
+    "description": "<p>iPhone 14 Pro brings the Dynamic Island, an Always-On display and a 48MP main camera, powered by the A16 Bionic chip.</p><ul><li>A16 Bionic chip</li><li>6.1-inch ProMotion display with Always-On</li><li>48MP main camera</li><li>Emergency SOS via satellite</li></ul>",
+    "tags": [
+      "iphone",
+      "apple",
+      "pro",
+      "5g"
+    ],
+    "variants": [
+      {
+        "sku": "TV-IP14P-128-BLK-VG",
+        "model": "iPhone 14 Pro",
+        "color": "Black",
+        "storage": "128GB",
+        "screenSize": "6.1\"",
+        "processor": "A16 Bionic",
+        "condition": "VeryGood",
+        "price": 649,
+        "stock": 6,
+        "images": [
+          "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-IP14P-256-PUR-LN",
+        "model": "iPhone 14 Pro",
+        "color": "Purple",
+        "storage": "256GB",
+        "screenSize": "6.1\"",
+        "processor": "A16 Bionic",
+        "condition": "LikeNew",
+        "price": 749,
+        "stock": 3,
+        "images": [
+          "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Samsung Galaxy S23",
+    "brand": "Samsung",
+    "category": "Smartphones",
+    "description": "<p>A compact flagship with the Snapdragon 8 Gen 2 for Galaxy, a 6.1-inch Dynamic AMOLED 2X display and a 50MP triple camera.</p><ul><li>Snapdragon 8 Gen 2 for Galaxy</li><li>6.1-inch 120Hz Dynamic AMOLED 2X</li><li>50MP triple camera</li><li>IP68 water resistance</li></ul>",
+    "tags": [
+      "samsung",
+      "galaxy",
+      "android",
+      "5g"
+    ],
+    "variants": [
+      {
+        "sku": "TV-GS23-128-BLK-VG",
+        "model": "Galaxy S23",
+        "color": "Black",
+        "ram": "8GB",
+        "storage": "128GB",
+        "screenSize": "6.1\"",
+        "processor": "Snapdragon 8 Gen 2",
+        "condition": "VeryGood",
+        "price": 429,
+        "stock": 7,
+        "images": [
+          "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-GS23-256-GRN-GD",
+        "model": "Galaxy S23",
+        "color": "Green",
+        "ram": "8GB",
+        "storage": "256GB",
+        "screenSize": "6.1\"",
+        "processor": "Snapdragon 8 Gen 2",
+        "condition": "Good",
+        "price": 459,
+        "stock": 3,
+        "images": [
+          "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Google Pixel 7",
+    "brand": "Google",
+    "category": "Smartphones",
+    "description": "<p>Pixel 7 runs Google Tensor G2 for fast, helpful AI features and takes standout photos with its 50MP main camera.</p><ul><li>Google Tensor G2</li><li>6.3-inch 90Hz OLED display</li><li>50MP main camera with Night Sight</li><li>Clean Android with fast updates</li></ul>",
+    "tags": [
+      "google",
+      "pixel",
+      "android"
+    ],
+    "variants": [
+      {
+        "sku": "TV-PX7-128-BLK-GD",
+        "model": "Pixel 7",
+        "color": "Black",
+        "ram": "8GB",
+        "storage": "128GB",
+        "screenSize": "6.3\"",
+        "processor": "Google Tensor G2",
+        "condition": "Good",
+        "price": 279,
+        "stock": 6,
+        "images": [
+          "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-PX7-128-WHT-VG",
+        "model": "Pixel 7",
+        "color": "White",
+        "ram": "8GB",
+        "storage": "128GB",
+        "screenSize": "6.3\"",
+        "processor": "Google Tensor G2",
+        "condition": "VeryGood",
+        "price": 299,
+        "stock": 4,
+        "images": [
+          "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Apple MacBook Air 13\" M1 (2020)",
+    "brand": "Apple",
+    "category": "Laptops",
+    "isBestSelling": true,
+    "description": "<p>Silent, fanless and fast. The M1 MacBook Air delivers all-day battery life and a sharp Retina display in a light, portable body.</p><ul><li>Apple M1 chip, 8-core CPU, 7-core GPU</li><li>13.3-inch Retina display</li><li>Up to 18 hours battery life</li><li>Magic Keyboard with Touch ID</li></ul>",
+    "tags": [
+      "macbook",
+      "apple",
+      "laptop",
+      "m1"
+    ],
+    "variants": [
+      {
+        "sku": "TV-MBA-M1-8-256-SG-VG",
+        "model": "MacBook Air M1 2020",
+        "color": "Space Grey",
+        "ram": "8GB",
+        "storage": "256GB SSD",
+        "processor": "Apple M1",
+        "cpuCore": "8-core",
+        "gpuCore": "7-core",
+        "screenSize": "13.3\"",
+        "condition": "VeryGood",
+        "price": 549,
+        "stock": 6,
+        "images": [
+          "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=1000&q=80",
+          "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-MBA-M1-8-512-GLD-GD",
+        "model": "MacBook Air M1 2020",
+        "color": "Gold",
+        "ram": "8GB",
+        "storage": "512GB SSD",
+        "processor": "Apple M1",
+        "cpuCore": "8-core",
+        "gpuCore": "7-core",
+        "screenSize": "13.3\"",
+        "condition": "Good",
+        "price": 599,
+        "stock": 2,
+        "images": [
+          "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Apple MacBook Pro 14\" M1 Pro (2021)",
+    "brand": "Apple",
+    "category": "Laptops",
+    "isNewArrival": true,
+    "description": "<p>A pro laptop with the M1 Pro chip, a stunning Liquid Retina XDR display and the ports professionals need, including HDMI and an SD card slot.</p><ul><li>Apple M1 Pro, 8-core CPU, 14-core GPU</li><li>14.2-inch Liquid Retina XDR display</li><li>HDMI, SDXC slot, MagSafe 3</li><li>1080p FaceTime HD camera</li></ul>",
+    "tags": [
+      "macbook",
+      "apple",
+      "pro",
+      "laptop"
+    ],
+    "variants": [
+      {
+        "sku": "TV-MBP14-M1P-16-512-SG-LN",
+        "model": "MacBook Pro 14 M1 Pro 2021",
+        "color": "Space Grey",
+        "ram": "16GB",
+        "storage": "512GB SSD",
+        "processor": "Apple M1 Pro",
+        "cpuCore": "8-core",
+        "gpuCore": "14-core",
+        "screenSize": "14.2\"",
+        "condition": "LikeNew",
+        "price": 1199,
+        "stock": 3,
+        "images": [
+          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-MBP14-M1P-16-1TB-SLV-VG",
+        "model": "MacBook Pro 14 M1 Pro 2021",
+        "color": "Silver",
+        "ram": "16GB",
+        "storage": "1TB SSD",
+        "processor": "Apple M1 Pro",
+        "cpuCore": "8-core",
+        "gpuCore": "14-core",
+        "screenSize": "14.2\"",
+        "condition": "VeryGood",
+        "price": 1349,
+        "stock": 2,
+        "images": [
+          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Dell XPS 13 9310",
+    "brand": "Dell",
+    "category": "Laptops",
+    "description": "<p>A premium ultrabook with a near-borderless InfinityEdge display, an 11th Gen Intel Core i7 and a precision-machined aluminium chassis.</p><ul><li>Intel Core i7-1165G7</li><li>13.4-inch FHD+ InfinityEdge display</li><li>Intel Iris Xe graphics</li><li>Thunderbolt 4</li></ul>",
+    "tags": [
+      "dell",
+      "xps",
+      "windows",
+      "laptop"
+    ],
+    "variants": [
+      {
+        "sku": "TV-XPS13-9310-16-512-SLV-VG",
+        "model": "XPS 13 9310",
+        "color": "Silver",
+        "ram": "16GB",
+        "storage": "512GB SSD",
+        "processor": "Intel Core i7-1165G7",
+        "cpuCore": "4-core",
+        "screenSize": "13.4\"",
+        "condition": "VeryGood",
+        "price": 649,
+        "stock": 4,
+        "images": [
+          "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Apple iPad Air (5th Generation)",
+    "brand": "Apple",
+    "category": "Tablets",
+    "description": "<p>iPad Air with the M1 chip is fast enough for creative work and light enough to carry everywhere. Supports Apple Pencil (2nd gen) and Magic Keyboard.</p><ul><li>Apple M1 chip</li><li>10.9-inch Liquid Retina display</li><li>12MP Ultra Wide front camera with Centre Stage</li><li>USB-C</li></ul>",
+    "tags": [
+      "ipad",
+      "apple",
+      "tablet"
+    ],
+    "variants": [
+      {
+        "sku": "TV-IPADAIR5-64-BLU-VG",
+        "model": "iPad Air 5th Gen Wi-Fi",
+        "color": "Blue",
+        "storage": "64GB",
+        "processor": "Apple M1",
+        "screenSize": "10.9\"",
+        "condition": "VeryGood",
+        "price": 429,
+        "stock": 5,
+        "images": [
+          "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-IPADAIR5-256-PNK-LN",
+        "model": "iPad Air 5th Gen Wi-Fi",
+        "color": "Pink",
+        "storage": "256GB",
+        "processor": "Apple M1",
+        "screenSize": "10.9\"",
+        "condition": "LikeNew",
+        "price": 529,
+        "stock": 2,
+        "images": [
+          "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Sony PlayStation 5 Disc Edition",
+    "brand": "Sony",
+    "category": "Gaming Consoles",
+    "isBestSelling": true,
+    "description": "<p>Lightning-fast loading with an ultra-high-speed SSD, haptic feedback and adaptive triggers on the DualSense controller, and 4K gaming. Includes one controller and all cables.</p><ul><li>825GB SSD</li><li>4K at up to 120fps</li><li>Ultra HD Blu-ray drive</li><li>DualSense wireless controller included</li></ul>",
+    "tags": [
+      "playstation",
+      "ps5",
+      "sony",
+      "console"
+    ],
+    "variants": [
+      {
+        "sku": "TV-PS5-DISC-825-WHT-VG",
+        "model": "PlayStation 5 Disc",
+        "color": "White",
+        "storage": "825GB",
+        "condition": "VeryGood",
+        "price": 379,
+        "stock": 5,
+        "images": [
+          "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Nintendo Switch OLED",
+    "brand": "Nintendo",
+    "category": "Gaming Consoles",
+    "isNewArrival": true,
+    "description": "<p>Play at home or on the go with a vivid 7-inch OLED screen, a wide adjustable stand and enhanced audio. Includes Joy-Con controllers and dock.</p><ul><li>7-inch OLED screen</li><li>64GB internal storage</li><li>Dock with wired LAN port</li><li>TV, tabletop and handheld modes</li></ul>",
+    "tags": [
+      "nintendo",
+      "switch",
+      "console"
+    ],
+    "variants": [
+      {
+        "sku": "TV-NSW-OLED-64-WHT-GD",
+        "model": "Switch OLED",
+        "color": "White",
+        "storage": "64GB",
+        "screenSize": "7\"",
+        "condition": "Good",
+        "price": 219,
+        "stock": 6,
+        "images": [
+          "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Apple Watch Series 8",
+    "brand": "Apple",
+    "category": "Smartwatches",
+    "description": "<p>Advanced health sensors including temperature sensing, crash detection and an Always-On Retina display, in a durable, water-resistant design.</p><ul><li>Always-On Retina display</li><li>Temperature sensing and ECG app</li><li>Crash Detection</li><li>Water resistant to 50m</li></ul>",
+    "tags": [
+      "apple watch",
+      "smartwatch",
+      "fitness"
+    ],
+    "variants": [
+      {
+        "sku": "TV-AW8-41-MID-VG",
+        "model": "Apple Watch Series 8 GPS",
+        "color": "Midnight",
+        "screenSize": "41mm",
+        "condition": "VeryGood",
+        "price": 229,
+        "stock": 5,
+        "images": [
+          "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-AW8-45-STL-GD",
+        "model": "Apple Watch Series 8 GPS",
+        "color": "Starlight",
+        "screenSize": "45mm",
+        "condition": "Good",
+        "price": 259,
+        "stock": 3,
+        "images": [
+          "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Apple AirPods Pro (2nd Generation)",
+    "brand": "Apple",
+    "category": "Headphones & Earbuds",
+    "description": "<p>Up to twice the Active Noise Cancellation of the original, Adaptive Transparency and Personalised Spatial Audio, with a MagSafe charging case.</p><ul><li>H2 chip</li><li>Active Noise Cancellation</li><li>Up to 6 hours listening time</li><li>MagSafe charging case with speaker</li></ul>",
+    "tags": [
+      "airpods",
+      "apple",
+      "earbuds",
+      "anc"
+    ],
+    "variants": [
+      {
+        "sku": "TV-APP2-WHT-LN",
+        "model": "AirPods Pro 2nd Gen",
+        "color": "White",
+        "condition": "LikeNew",
+        "price": 149,
+        "stock": 10,
+        "images": [
+          "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=1000&q=80"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Sony WH-1000XM4",
+    "brand": "Sony",
+    "category": "Headphones & Earbuds",
+    "description": "<p>Industry-leading noise cancelling headphones with 30-hour battery life, Speak-to-Chat and multipoint Bluetooth connection.</p><ul><li>Industry-leading noise cancellation</li><li>Up to 30 hours battery</li><li>Multipoint connection</li><li>Quick charge: 10 min for 5 hours</li></ul>",
+    "tags": [
+      "sony",
+      "headphones",
+      "noise cancelling"
+    ],
+    "variants": [
+      {
+        "sku": "TV-WH1000XM4-BLK-VG",
+        "model": "WH-1000XM4",
+        "color": "Black",
+        "condition": "VeryGood",
+        "price": 159,
+        "stock": 6,
+        "images": [
+          "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=1000&q=80"
+        ]
+      },
+      {
+        "sku": "TV-WH1000XM4-SLV-GD",
+        "model": "WH-1000XM4",
+        "color": "Silver",
+        "condition": "Good",
+        "price": 149,
+        "stock": 3,
+        "images": [
+          "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=1000&q=80"
+        ]
+      }
+    ]
+  }
+]

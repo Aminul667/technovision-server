@@ -1,0 +1,22 @@
+enum MediaProvider {
+    CLOUDINARY
+    R2
+}
+
+model Media {
+    id          String        @id @default(uuid())
+    url         String
+    // R2: object key (e.g. "technovision/images/<uuid>-name.webp").
+    // CLOUDINARY (legacy rows): the Cloudinary public_id.
+    key         String        @unique
+    provider    MediaProvider @default(R2)
+    alt         String?
+    contentType String?
+    size        Int?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([createdAt])
+    @@map("media")
+}

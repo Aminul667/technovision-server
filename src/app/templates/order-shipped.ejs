@@ -1,0 +1,66 @@
+<%- include('partials/layout-start', {
+  heading: 'Your order is on its way!',
+  subheading: 'Order ' + orderNumber,
+  preheader: 'Good news — your order has shipped. Here are your tracking details.'
+}) %>
+<% const c = brand.colors; %>
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 8px;">
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Dear <%= userName %>,</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                Good news — your order has shipped. Here are the tracking details.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:0 40px 8px;">
+              <div style="background:<%= c.primarySoft %>;border-radius:8px;padding:16px 20px;">
+                <h2 style="margin:0 0 8px;font-size:15px;color:<%= c.primaryDark %>;">Tracking</h2>
+                <p style="margin:0;font-size:14px;line-height:1.7;">
+                  <strong>Carrier:</strong> <%= carrier %><br />
+                  <strong>Tracking number:</strong> <%= trackingNumber %>
+                  <% if (typeof deliveryType !== "undefined" && deliveryType) { %><br /><strong>Delivery type:</strong> <%= deliveryType %><% } %>
+                </p>
+                <% if (typeof trackingLink !== "undefined" && trackingLink) { %>
+                <p style="margin:14px 0 0;">
+                  <a href="<%= trackingLink %>" style="display:inline-block;background:<%= c.primary %>;color:#ffffff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">Track your parcel</a>
+                </p>
+                <% } %>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:16px 40px 0;">
+              <h2 style="margin:0 0 8px;font-size:16px;color:<%= c.primaryDark %>;">Items in this shipment</h2>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <% orderItems.forEach(function(item) { %>
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid <%= c.border %>;" width="60">
+                    <% if (item.image) { %>
+                    <img src="<%= item.image %>" alt="<%= item.productName %>" width="48" height="48" style="display:block;border-radius:8px;object-fit:cover;" />
+                    <% } %>
+                  </td>
+                  <td style="padding:12px;border-bottom:1px solid <%= c.border %>;vertical-align:top;">
+                    <div style="font-weight:600;font-size:14px;"><%= item.productName %></div>
+                    <div style="color:<%= c.muted %>;font-size:13px;margin-top:2px;">SKU: <%= item.sku %> · Qty: <%= item.quantity %></div>
+                  </td>
+                </tr>
+                <% }); %>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 0;">
+              <h2 style="margin:0 0 8px;font-size:16px;color:<%= c.primaryDark %>;">Shipping to</h2>
+              <p style="margin:0;font-size:14px;line-height:1.6;">
+                <%= shippingStreet %><br />
+                <%= shippingCity %>, <%= shippingPostalCode %><br />
+                <%= shippingCountry %>
+                <% if (contactNumber) { %><br /><%= contactNumber %><% } %>
+              </p>
+            </td>
+          </tr>
+<%- include('partials/layout-end', { helpNote: "Need help? Just reply to this email and we'll get back to you." }) %>

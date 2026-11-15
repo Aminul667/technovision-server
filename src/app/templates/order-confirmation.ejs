@@ -1,0 +1,68 @@
+<%- include('partials/layout-start', {
+  heading: 'Thank you for your order!',
+  subheading: 'Order ' + orderNumber + ' · ' + paidAt,
+  preheader: "We've received your payment and your order is being processed."
+}) %>
+<% const c = brand.colors; %>
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 8px;">
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Dear <%= userName %>,</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                We've received your payment and your order is being processed. You'll receive another email once it ships.
+              </p>
+              <% if (typeof hasInvoice !== "undefined" && hasInvoice) { %>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                Your invoice is attached to this email as a PDF. You can also view it any time from <strong>Payments</strong> in your account.
+              </p>
+              <% } %>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:8px 40px 0;">
+              <h2 style="margin:0 0 8px;font-size:16px;color:<%= c.primaryDark %>;">Order summary</h2>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <% orderItems.forEach(function(item) { %>
+                <tr>
+                  <td style="padding:12px 0;border-bottom:1px solid <%= c.border %>;" width="60">
+                    <% if (item.image) { %>
+                    <img src="<%= item.image %>" alt="<%= item.productName %>" width="48" height="48" style="display:block;border-radius:8px;object-fit:cover;" />
+                    <% } %>
+                  </td>
+                  <td style="padding:12px;border-bottom:1px solid <%= c.border %>;vertical-align:top;">
+                    <div style="font-weight:600;font-size:14px;"><%= item.productName %></div>
+                    <div style="color:<%= c.muted %>;font-size:13px;margin-top:2px;">SKU: <%= item.sku %> · Qty: <%= item.quantity %></div>
+                  </td>
+                  <td style="padding:12px 0;border-bottom:1px solid <%= c.border %>;text-align:right;vertical-align:top;font-weight:600;color:<%= c.primaryDark %>;">
+                    £<%= item.finalPrice.toFixed(2) %>
+                  </td>
+                </tr>
+                <% }); %>
+                <% if (typeof vatAmount !== "undefined" && vatAmount > 0) { %>
+                <tr>
+                  <td colspan="2" style="padding:12px 0 0;font-size:13px;color:<%= c.muted %>;">Includes VAT (20%)</td>
+                  <td style="padding:12px 0 0;text-align:right;font-size:13px;color:<%= c.muted %>;">£<%= vatAmount.toFixed(2) %></td>
+                </tr>
+                <% } %>
+                <tr>
+                  <td colspan="2" style="padding:16px 0;font-weight:600;font-size:16px;">Total</td>
+                  <td style="padding:16px 0;text-align:right;font-weight:700;font-size:18px;color:<%= c.primary %>;">£<%= total.toFixed(2) %></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:8px 40px 0;">
+              <div style="background:<%= c.primarySoft %>;border-radius:8px;padding:16px 20px;">
+                <h2 style="margin:0 0 8px;font-size:15px;color:<%= c.primaryDark %>;">Shipping to</h2>
+                <p style="margin:0;font-size:14px;line-height:1.6;">
+                  <%= shippingStreet %><br />
+                  <%= shippingCity %>, <%= shippingPostalCode %><br />
+                  <%= shippingCountry %>
+                  <% if (contactNumber) { %><br /><%= contactNumber %><% } %>
+                </p>
+              </div>
+            </td>
+          </tr>
+<%- include('partials/layout-end', { helpNote: "Need help? Just reply to this email and we'll get back to you." }) %>

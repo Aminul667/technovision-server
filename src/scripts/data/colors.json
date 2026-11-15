@@ -1,0 +1,19 @@
+[
+  { "name": "Black", "code": "#000000" },
+  { "name": "White", "code": "#FFFFFF" },
+  { "name": "Silver", "code": "#C0C0C0" },
+  { "name": "Space Grey", "code": "#535150" },
+  { "name": "Graphite", "code": "#41424C" },
+  { "name": "Midnight", "code": "#232A31" },
+  { "name": "Starlight", "code": "#F0E5D3" },
+  { "name": "Gold", "code": "#F5DDC5" },
+  { "name": "Rose Gold", "code": "#E6C7C2" },
+  { "name": "Natural Titanium", "code": "#BAB4A9" },
+  { "name": "Blue", "code": "#215E7C" },
+  { "name": "Sierra Blue", "code": "#A7C1D9" },
+  { "name": "Red", "code": "#BA0C2E" },
+  { "name": "Green", "code": "#394C38" },
+  { "name": "Purple", "code": "#B9B1D3" },
+  { "name": "Pink", "code": "#F9D9DE" },
+  { "name": "Yellow", "code": "#F9E479" }
+]

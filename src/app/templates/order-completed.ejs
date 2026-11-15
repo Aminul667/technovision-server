@@ -1,0 +1,35 @@
+<%- include('partials/layout-start', {
+  heading: 'Your order is complete',
+  subheading: 'Order ' + orderNumber,
+  preheader: 'Thanks for shopping with us — we hope you enjoy your purchase!'
+}) %>
+<% const c = brand.colors; %>
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 8px;">
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Dear <%= userName %>,</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                Your order has been completed. Thanks for shopping with us — we hope you enjoy your purchase!
+              </p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                If anything's not right, just reply to this email and we'll sort it out.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:0 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:<%= c.primarySoft %>;border-radius:8px;">
+                <% if (typeof vatAmount !== "undefined" && vatAmount > 0) { %>
+                <tr>
+                  <td style="padding:16px 20px 0;font-size:13px;color:<%= c.muted %>;">Includes VAT (20%)</td>
+                  <td style="padding:16px 20px 0;text-align:right;font-size:13px;color:<%= c.muted %>;">£<%= vatAmount.toFixed(2) %></td>
+                </tr>
+                <% } %>
+                <tr>
+                  <td style="padding:16px 20px;font-weight:600;font-size:15px;">Order total</td>
+                  <td style="padding:16px 20px;text-align:right;font-weight:700;font-size:18px;color:<%= c.primary %>;">£<%= total.toFixed(2) %></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+<%- include('partials/layout-end') %>

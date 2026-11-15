@@ -1,0 +1,14 @@
+model Rating {
+    id        String @id @default(uuid())
+    rating    Int    @db.SmallInt
+    userId    String
+    productId String
+
+    user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+    product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+
+    @@unique([userId, productId])
+    @@map("ratings")
+}

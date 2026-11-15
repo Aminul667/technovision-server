@@ -1,0 +1,65 @@
+<%#
+  Shared email footer for every Techno Vision email.
+  Usage: include('partials/layout-end', { signOff?, helpNote? })
+    signOff  — false to hide "Best regards, Team …" (internal/admin emails)
+    helpNote — optional line above the sign-off
+%><% const c = brand.colors; %>
+          <% if (typeof helpNote !== "undefined" && helpNote) { %>
+          <tr>
+            <td class="tv-pad" style="padding:8px 40px 0;">
+              <p style="margin:0;font-size:14px;line-height:1.6;color:<%= c.muted %>;"><%= helpNote %></p>
+            </td>
+          </tr>
+          <% } %>
+
+          <% if (typeof signOff === "undefined" || signOff !== false) { %>
+          <tr>
+            <td class="tv-pad" style="padding:24px 40px 0;">
+              <p style="margin:0;font-size:15px;line-height:1.6;color:<%= c.text %>;">
+                Best regards,<br />
+                <strong>Team <%= brand.name %></strong>
+              </p>
+            </td>
+          </tr>
+          <% } %>
+
+          <tr><td style="height:32px;line-height:32px;font-size:0;">&nbsp;</td></tr>
+        </table>
+
+        <!-- Footer -->
+        <table role="presentation" class="tv-card" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;">
+          <tr>
+            <td align="center" style="padding:24px 20px 8px;">
+              <% brand.socials.forEach(function (s) { %>
+              <a href="<%= s.url %>" style="display:inline-block;margin:0 6px;text-decoration:none;" title="<%= s.label %>">
+                <img src="<%= s.icon %>" width="32" height="32" alt="<%= s.label %>" style="display:block;border:0;width:32px;height:32px;" />
+              </a>
+              <% }); %>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:8px 20px 0;font-size:12px;line-height:1.7;color:<%= c.muted %>;">
+              <a href="<%= brand.website.url %>" style="color:<%= c.muted %>;text-decoration:none;"><%= brand.website.label %></a>
+              &nbsp;|&nbsp;
+              <a href="<%= brand.phone.url %>" style="color:<%= c.muted %>;text-decoration:none;"><%= brand.phone.label %></a>
+              &nbsp;|&nbsp;
+              <a href="<%= brand.email.url %>" style="color:<%= c.muted %>;text-decoration:none;"><%= brand.email.label %></a>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:4px 20px 0;font-size:12px;line-height:1.7;color:<%= c.muted %>;">
+              <%= brand.name %>, <%= brand.address %>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:4px 20px 32px;font-size:11px;line-height:1.7;color:#9ca3af;">
+              <%= brand.registration %> · <%= brand.vat %><br />
+              © <%= new Date().getFullYear() %> <%= brand.name %>. All rights reserved.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

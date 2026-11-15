@@ -1,0 +1,24 @@
+// An invitation for someone to join as an ADMIN, sent by the super admin.
+// Admin accounts can only be created by accepting one of these.
+model AdminInvitation {
+    id    String  @id @default(uuid())
+    email String
+    name  String?
+
+    // SHA-256 of the token in the emailed link; the raw token is never stored,
+    // so a leaked database can't be used to accept invitations.
+    tokenHash String @unique
+
+    invitedById String
+    invitedBy   User   @relation("AdminInvitationInviter", fields: [invitedById], references: [id], onDelete: Cascade)
+
+    expiresAt  DateTime
+    acceptedAt DateTime?
+    revokedAt  DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([email])
+    @@map("admin_invitations")
+}

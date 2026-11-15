@@ -1,0 +1,33 @@
+<%- include('partials/layout-start', {
+  heading: 'New contact message',
+  subheading: 'Received via the ' + brand.name + ' website contact form',
+  preheader: name + ': ' + subject
+}) %>
+<% const c = brand.colors; %>
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:<%= c.primarySoft %>;border-radius:8px;">
+                <tr>
+                  <td style="padding:16px 20px;font-size:14px;line-height:1.7;">
+                    <strong>From:</strong> <%= name %><br />
+                    <strong>Email:</strong> <a href="mailto:<%= email %>" style="color:<%= c.primaryDark %>;"><%= email %></a><br />
+                    <strong>Subject:</strong> <%= subject %>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 0;">
+              <h2 style="margin:0 0 8px;font-size:16px;color:<%= c.primaryDark %>;">Message</h2>
+              <p style="margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap;"><%= message %></p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:24px 40px 0;">
+              <a href="mailto:<%= email %>?subject=Re: <%= encodeURIComponent(subject) %>" style="display:inline-block;background:<%= c.primary %>;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">Reply to <%= name %></a>
+            </td>
+          </tr>
+<%- include('partials/layout-end', { signOff: false }) %>

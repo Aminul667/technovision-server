@@ -1,0 +1,35 @@
+<%- include('partials/layout-start', {
+  heading: 'Verify your email address',
+  preheader: 'Confirm your email to finish setting up your ' + brand.name + ' account.'
+}) %>
+<% const c = brand.colors; %>
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 8px;">
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Dear <%= userName %>,</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                Thanks for creating an account with <strong><%= brand.name %></strong>. Please confirm
+                your email address by clicking the button below. You'll be signed in automatically.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:8px 40px 20px;">
+              <a href="<%= verificationUrl %>" style="display:inline-block;background:<%= c.primary %>;color:#ffffff;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Verify Email</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:0 40px;">
+              <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:<%= c.muted %>;">
+                If the button doesn't work, copy and paste this link into your browser:
+              </p>
+              <p style="margin:0 0 16px;font-size:13px;word-break:break-all;">
+                <a href="<%= verificationUrl %>" style="color:<%= c.primaryDark %>;"><%= verificationUrl %></a>
+              </p>
+              <p style="margin:0;font-size:13px;line-height:1.6;color:<%= c.muted %>;">
+                This link expires in <%= expiresInHours %> hours. If you didn't create an account, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+<%- include('partials/layout-end') %>

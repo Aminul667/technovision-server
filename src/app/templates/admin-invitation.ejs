@@ -1,0 +1,36 @@
+<%- include('partials/layout-start', {
+  heading: "You've been invited to join as an admin",
+  preheader: inviterName + ' has invited you to help manage ' + brand.name + '.'
+}) %>
+<% const c = brand.colors; %>
+          <tr>
+            <td class="tv-pad" style="padding:20px 40px 8px;">
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Dear<%= inviteeName ? " " + inviteeName : "" %>,</p>
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">
+                <strong><%= inviterName %></strong> has invited you to help manage
+                <strong><%= brand.name %></strong> as an admin. Click the button below to set up your account.
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:8px 40px 20px;">
+              <a href="<%= inviteUrl %>" style="display:inline-block;background:<%= c.primary %>;color:#ffffff;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Accept Invitation</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="tv-pad" style="padding:0 40px;">
+              <p style="margin:0 0 6px;font-size:13px;line-height:1.6;color:<%= c.muted %>;">
+                If the button doesn't work, copy and paste this link into your browser:
+              </p>
+              <p style="margin:0 0 16px;font-size:13px;word-break:break-all;">
+                <a href="<%= inviteUrl %>" style="color:<%= c.primaryDark %>;"><%= inviteUrl %></a>
+              </p>
+              <p style="margin:0;font-size:13px;line-height:1.6;color:<%= c.muted %>;">
+                This invitation expires in <%= expiresInHours %> hours and can only be used once.
+                If you weren't expecting it, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+<%- include('partials/layout-end') %>

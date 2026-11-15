@@ -1,0 +1,28 @@
+model PromoBanner {
+    id        String @id @default(uuid())
+    displayId Int    @unique @default(autoincrement())
+
+    title     String
+    value     Float
+    type      PromoType
+    icon      String
+    actionUrl String?
+
+    isFeatured Boolean @default(false)
+
+    startsAt DateTime?
+    endsAt   DateTime?
+
+    status Status @default(INACTIVE)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([status, isFeatured])
+    @@map("promo_banners")
+}
+
+enum PromoType {
+    FIXED
+    PERCENT
+}

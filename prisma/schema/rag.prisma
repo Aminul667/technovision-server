@@ -1,0 +1,32 @@
+// One embedding per product, used by the AI shopping assistant and the
+// "similar products" endpoint (src/app/modules/Rag).
+//
+// Only descriptive text is embedded (title, brand, category, specs,
+// description). Price, stock and offers are deliberately left out — they are
+// joined live from products/product_variants at query time, so they can never
+// be stale here.
+//
+// The vector column is Unsupported in Prisma, so rows are written and searched
+// with raw SQL only (rag.indexing.ts / rag.search.ts).
+model ProductEmbedding {
+    id        String @id @default(uuid())
+    productId String @unique
+
+    // The exact text that was embedded
+    content     String
+    // sha256 of embedding model + content; unchanged hash => skip re-embedding
+    contentHash String
+    // Embedding model that produced the vector (text-embedding-3-small)
+    model       String
+
+    // 1536 dims = text-embedding-3-small. Changing the model's dimension needs
+    // a migration of this column plus a full re-index.
+    embedding Unsupported("vector(1536)")
+
+    product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("product_embeddings")
+}

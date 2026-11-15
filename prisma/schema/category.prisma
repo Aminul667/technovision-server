@@ -1,0 +1,21 @@
+model Category {
+    id           String       @id @default(uuid())
+    name         String       @unique
+    image        String?
+    categoryType CategoryType
+    position     Int          @default(0)
+    isDeleted    Boolean      @default(false)
+    products Product[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("categories")
+}
+
+enum CategoryType {
+    Featured
+    HotCategories
+    TopCategories
+    Other
+}

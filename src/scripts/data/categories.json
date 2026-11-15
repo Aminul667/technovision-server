@@ -1,0 +1,13 @@
+[
+  { "name": "Smartphones", "categoryType": "Featured" },
+  { "name": "Laptops", "categoryType": "Featured" },
+  { "name": "Tablets", "categoryType": "Featured" },
+  { "name": "Gaming Consoles", "categoryType": "HotCategories" },
+  { "name": "Smartwatches", "categoryType": "HotCategories" },
+  { "name": "Headphones & Earbuds", "categoryType": "HotCategories" },
+  { "name": "Desktops", "categoryType": "TopCategories" },
+  { "name": "Monitors", "categoryType": "TopCategories" },
+  { "name": "Cameras", "categoryType": "TopCategories" },
+  { "name": "Speakers", "categoryType": "Other" },
+  { "name": "Accessories", "categoryType": "Other" }
+]
