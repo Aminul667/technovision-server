@@ -1,9 +1,15 @@
+// A cart belongs to exactly one owner: a logged-in user (userId) or a guest
+// (guestId — a random id kept in an httpOnly cookie by the Next.js client).
+// When a guest logs in, their cart is merged into the user's cart and deleted
+// (CartService.mergeGuestCartIntoUser). Checkout still requires login, so
+// orders are only ever created from user carts.
 model Cart {
-    id     String @id @default(uuid())
-    userId String @unique
+    id      String  @id @default(uuid())
+    userId  String? @unique
+    guestId String? @unique
 
     cartItems CartItem[]
-    user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+    user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt

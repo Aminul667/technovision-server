@@ -33,13 +33,18 @@ declare global {
   }
 }
 
-const auth = (...roles: UserRole[]) => {
+const authenticate = (roles: UserRole[], { optional }: { optional: boolean }) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       // get user session
       const session = await betterAuth.api.getSession({
         headers: req.headers as any,
       });
+
+      // Optional routes serve guests too: carry on with req.user unset.
+      if (!session && optional) {
+        return next();
+      }
 
       if (!session) {
         return res.status(401).json({
@@ -101,5 +106,16 @@ const auth = (...roles: UserRole[]) => {
     }
   };
 };
+
+/** Requires a logged-in user with one of `roles`. */
+const auth = (...roles: UserRole[]) => authenticate(roles, { optional: false });
+
+/**
+ * Lets guests through with req.user unset. A logged-in user is checked exactly
+ * like auth() — unverified, suspended or wrong-role sessions are still
+ * rejected — so a session is never silently downgraded to a guest.
+ */
+export const optionalAuth = (...roles: UserRole[]) =>
+  authenticate(roles, { optional: true });
 
 export default auth;

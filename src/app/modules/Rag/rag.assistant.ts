@@ -1,4 +1,5 @@
 import httpStatus from "http-status";
+import OpenAI from "openai";
 import type {
   FunctionTool,
   ResponseFunctionToolCall,
@@ -189,23 +190,40 @@ const chat = async (messages: TChatMessage[]) => {
   for (let step = 0; step < MAX_STEPS; step++) {
     const isLastStep = step === MAX_STEPS - 1;
 
-    const response = await openai.responses.create({
-      model: config.openai.chat_model,
-      instructions,
-      input,
-      tools,
-      // On the last step the model must answer with what it has.
-      tool_choice: isLastStep ? "none" : "auto",
-      text: {
-        format: {
-          type: "json_schema",
-          name: "assistant_reply",
-          schema: replySchema,
-          strict: true,
+    let response;
+    try {
+      response = await openai.responses.create({
+        model: config.openai.chat_model,
+        instructions,
+        input,
+        tools,
+        // On the last step the model must answer with what it has.
+        tool_choice: isLastStep ? "none" : "auto",
+        text: {
+          format: {
+            type: "json_schema",
+            name: "assistant_reply",
+            schema: replySchema,
+            strict: true,
+          },
         },
-      },
-      max_output_tokens: 4000,
-    });
+        max_output_tokens: 4000,
+      });
+    } catch (error) {
+      // Configuration problems (model not allowed for the project, bad key,
+      // no credit) and outages land here. Log the real cause for the admin;
+      // customers get a generic message instead of a 500.
+      if (error instanceof OpenAI.APIError) {
+        console.error(
+          `[rag] OpenAI ${error.status ?? ""} (model ${config.openai.chat_model}): ${error.message}`,
+        );
+        throw new ApiError(
+          httpStatus.SERVICE_UNAVAILABLE,
+          "The shopping assistant is temporarily unavailable. Please try again later.",
+        );
+      }
+      throw error;
+    }
 
     if (response.error) {
       throw new ApiError(

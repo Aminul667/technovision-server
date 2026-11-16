@@ -1,33 +1,36 @@
 import express from "express";
-import auth, { UserRole } from "../../middlewares/auth";
+import { optionalAuth, UserRole } from "../../middlewares/auth";
 import { CartController } from "./cart.controller";
 import validateRequest from "../../middlewares/validateRequest";
 import { CartValidation } from "./cart.validation";
 
 const router = express.Router();
 
-router.get("/", auth(UserRole.USER), CartController.getCart);
+// Guests can use the cart (identified by the x-guest-cart-id header); a
+// logged-in session must still be a USER, exactly as before. Checkout
+// (order routes) still requires login.
+router.get("/", optionalAuth(UserRole.USER), CartController.getCart);
 
 router.post(
   "/items",
-  auth(UserRole.USER),
+  optionalAuth(UserRole.USER),
   validateRequest(CartValidation.addToCartSchema),
   CartController.addToCart,
 );
 
 router.patch(
   "/items/:cartItemId",
-  auth(UserRole.USER),
+  optionalAuth(UserRole.USER),
   validateRequest(CartValidation.updateCartItemSchema),
   CartController.updateCartItem,
 );
 
 router.delete(
   "/items/:cartItemId",
-  auth(UserRole.USER),
+  optionalAuth(UserRole.USER),
   CartController.removeCartItem,
 );
 
-router.delete("/", auth(UserRole.USER), CartController.clearCart);
+router.delete("/", optionalAuth(UserRole.USER), CartController.clearCart);
 
 export const CartRoutes = router;

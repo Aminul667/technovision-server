@@ -7,6 +7,7 @@ import { OrderService } from "../Order/order.service";
 import { OfferService } from "../Offer/offer.service";
 import { MediaService } from "../Media/media.service";
 import { RagIndexing } from "../Rag/rag.indexing";
+import { CartService } from "../Cart/cart.service";
 import { isOpenAIConfigured } from "../../../lib/openai";
 
 // Single daily Vercel Cron target (see vercel.json). Runs all daily
@@ -30,8 +31,14 @@ const runDailyTasks = catchAsync(async (req: Request, res: Response) => {
     return;
   }
 
-  const [autoComplete, offerRecalc, pendingCleanup, mediaCleanup, ragReindex] =
-    await Promise.allSettled([
+  const [
+    autoComplete,
+    offerRecalc,
+    pendingCleanup,
+    mediaCleanup,
+    ragReindex,
+    guestCartCleanup,
+  ] = await Promise.allSettled([
       OrderService.autoCompleteShippedOrders(),
       OfferService.recalculateOfferedProductDiscounts(),
       OrderService.deleteStalePendingOrders(),
@@ -41,6 +48,8 @@ const runDailyTasks = catchAsync(async (req: Request, res: Response) => {
       isOpenAIConfigured()
         ? RagIndexing.reindexAllProducts()
         : Promise.resolve({ skipped: "OPENAI_API_KEY not set" }),
+      // Abandoned guest carts (no activity for 30 days)
+      CartService.deleteStaleGuestCarts(),
     ]);
 
   const taskResult = (result: PromiseSettledResult<unknown>, name: string) => {
@@ -74,6 +83,10 @@ const runDailyTasks = catchAsync(async (req: Request, res: Response) => {
     reindexAssistantProducts: taskResult(
       ragReindex,
       "reindexAssistantProducts",
+    ),
+    deleteStaleGuestCarts: taskResult(
+      guestCartCleanup,
+      "deleteStaleGuestCarts",
     ),
   };
 
