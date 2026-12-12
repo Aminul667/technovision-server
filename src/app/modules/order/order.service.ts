@@ -222,7 +222,8 @@ const createOrderFromCart = async (
     {
       amount: totalInCents,
       currency: "gbp",
-      payment_method_types: ["card"],
+      // Card only. (`payment_method_types` was replaced by this in API 2026-09-30.endive.)
+      allowed_payment_method_types: ["card"],
       ...(user?.email ? { receipt_email: user.email } : {}),
       shipping: {
         name: user?.name ?? "Customer",
