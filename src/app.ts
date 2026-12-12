@@ -2,14 +2,14 @@ import express, { Application } from "express";
 import cors from "cors";
 // import cookieParser from "cookie-parser";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./lib/auth";
-import { notFound } from "./app/middlewares/notFound";
-import errorHandler from "./app/middlewares/globalErrorHandler";
-import { globalLimiter } from "./app/middlewares/rateLimiter";
+import { auth } from "./app/lib/auth";
+import { notFound } from "./app/middleware/notFound";
+import errorHandler from "./app/middleware/globalErrorHandler";
+import { globalLimiter } from "./app/middleware/rateLimiter";
 import router from "./app/routes";
-import config from "./config";
+import config from "./app/config/env";
 import path from "path";
-import { installZodErrorMap } from "./helpers/zodErrorMap";
+import { installZodErrorMap } from "./app/utils/zodErrorMap";
 
 // Friendly fallback messages for every Zod schema in the app
 installZodErrorMap();

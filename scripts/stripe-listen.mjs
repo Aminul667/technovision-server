@@ -16,7 +16,7 @@ if (!key) {
   process.exit(1);
 }
 
-// Must match the events handled in src/app/modules/Order/order.controller.ts
+// Must match the events handled in src/app/modules/order/order.controller.ts
 const EVENTS = ["payment_intent.succeeded", "payment_intent.payment_failed"];
 const port = process.env.PORT || 5000;
 const url = `localhost:${port}/api/v1/order/webhook`;

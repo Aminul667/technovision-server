@@ -1,6 +1,6 @@
 import path from "path";
 import { fileURLToPath } from "url";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../app/lib/prisma";
 
 // Shared runner for the seed scripts in this folder.
 

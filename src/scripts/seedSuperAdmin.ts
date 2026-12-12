@@ -1,7 +1,7 @@
-import { prisma } from "../lib/prisma";
-import { auth } from "../lib/auth";
-import { UserRole } from "../app/middlewares/auth";
-import config from "../config";
+import { prisma } from "../app/lib/prisma";
+import { auth } from "../app/lib/auth";
+import { UserRole } from "../app/middleware/auth";
+import config from "../app/config/env";
 import { isRunDirectly, runScript } from "./runScript";
 
 // Creates the super admin account. Run with: pnpm seed:super-admin
@@ -60,7 +60,7 @@ export async function seedSuperAdmin() {
     name,
     email,
     emailVerified: true,
-  });
+  }, { method: "email-password" });
   await ctx.internalAdapter.linkAccount({
     userId: user.id,
     providerId: "credential",
