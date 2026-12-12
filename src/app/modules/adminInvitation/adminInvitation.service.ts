@@ -293,7 +293,7 @@ const acceptInvitation = async (payload: {
       name: payload.name.trim(),
       email: invitation.email,
       emailVerified: true,
-    });
+    }, { method: "email-password" });
     createdUserId = user.id;
     await ctx.internalAdapter.linkAccount({
       userId: user.id,

@@ -60,7 +60,7 @@ export async function seedSuperAdmin() {
     name,
     email,
     emailVerified: true,
-  });
+  }, { method: "email-password" });
   await ctx.internalAdapter.linkAccount({
     userId: user.id,
     providerId: "credential",
