@@ -1,8 +1,8 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "./prisma";
-import config from "../config";
-import { sendEmail } from "../app/utils/email";
+import config from "../config/env";
+import { sendEmail } from "../utils/email";
 
 // Password-reset tokens are valid for one hour.
 const RESET_PASSWORD_TOKEN_TTL_SECONDS = 60 * 60;
@@ -178,8 +178,8 @@ export const auth = betterAuth({
     google: {
       prompt: "select_account consent",
       accessType: "offline",
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      clientId: config.google_client_id as string,
+      clientSecret: config.google_client_secret as string,
     },
   },
 });

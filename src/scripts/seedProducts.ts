@@ -2,8 +2,8 @@ import {
   ProductCondition,
   Status,
 } from "../../generated/prisma/enums";
-import { generateSlug } from "../helpers/utils";
-import { prisma } from "../lib/prisma";
+import { generateSlug } from "../app/utils/slug";
+import { prisma } from "../app/lib/prisma";
 import { isRunDirectly, runScript } from "./runScript";
 import { readSeedData } from "./seedData";
 

@@ -1,10 +1,10 @@
 import express from "express";
-import auth, { UserRole } from "../../middlewares/auth";
+import auth, { UserRole } from "../../middleware/auth";
 import { OrderController } from "./order.controller";
-import validateRequest from "../../middlewares/validateRequest";
+import validateRequest from "../../middleware/validateRequest";
 import { OrderValidation } from "./order.validation";
-import { createRateLimiter } from "../../middlewares/rateLimiter";
-import { InvoiceController } from "../Invoice/invoice.controller";
+import { createRateLimiter } from "../../middleware/rateLimiter";
+import { InvoiceController } from "../invoice/invoice.controller";
 
 const router = express.Router();
 

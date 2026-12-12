@@ -1,20 +1,20 @@
 import httpStatus from "http-status";
 import { Prisma, Product, Status } from "../../../../generated/prisma/client";
-import ApiError from "../../error/ApiErrors";
-import { generateSlug } from "../../../helpers/utils";
-import { zodToPrisma } from "../../../helpers/zPrismaUtils";
-import { prisma } from "../../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
+import { generateSlug } from "../../utils/slug";
+import { zodToPrisma } from "../../utils/zPrismaUtils";
+import { prisma } from "../../lib/prisma";
 import { IQueryParams } from "../../interfaces/query.interface";
-import { QueryBuilder } from "../../utils/QueryBuilder";
+import { QueryBuilder } from "../../utils/queryBuilder";
 import {
   productFilterableFields,
   productListRelationFields,
   productNumericSearchableFields,
   productSearchableFields,
-} from "./product.constant";
+} from "./product.constants";
 import { TProduct } from "./product.interface";
-import { mapVariantWithOffer } from "../Variant/variant.utils";
-import { RagIndexing } from "../Rag/rag.indexing";
+import { mapVariantWithOffer } from "../variant/variant.utils";
+import { RagIndexing } from "../rag/rag.indexing";
 
 const addProductIntoDB = async (payload: TProduct) => {
   const slug = generateSlug(payload.title);
@@ -25,7 +25,7 @@ const addProductIntoDB = async (payload: TProduct) => {
   });
 
   if (duplicate) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.CONFLICT,
       "A product with this title already exists",
     );
@@ -253,7 +253,7 @@ const updateProductByIdIntoDB = async (
   });
 
   if (duplicate) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.CONFLICT,
       "A product with this title already exists",
     );
@@ -305,7 +305,7 @@ const toggleProductStatusInDB = async (productId: string) => {
   });
 
   if (product.status === Status.INACTIVE && product._count.variants === 0) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "Cannot activate a product without any variants",
     );

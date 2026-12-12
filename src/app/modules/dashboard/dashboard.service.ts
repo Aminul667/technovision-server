@@ -1,13 +1,13 @@
 import httpStatus from "http-status";
 import { OrderStatus, Prisma } from "../../../../generated/prisma/client";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
-import { averageKept, keptAmount, sumNetRevenue } from "../../../helpers/revenue";
-import { nextDateKey, startOfUkDay, ukDateKey } from "../../../helpers/ukTime";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
+import { averageKept, keptAmount, sumNetRevenue } from "../../utils/revenue";
+import { nextDateKey, startOfUkDay, ukDateKey } from "../../utils/ukTime";
 
 // Orders whose items count towards product sales (top products). Revenue
 // figures use sumNetRevenue instead — charged minus refunded, see
-// helpers/revenue.ts.
+// utils/revenue.ts.
 export const REVENUE_STATUSES: OrderStatus[] = [
   OrderStatus.PAID,
   OrderStatus.SHIPPED,
@@ -39,14 +39,14 @@ const startOfDay = (d: Date) => startOfUkDay(d);
 const parseRange = (from: string, to?: string) => {
   const fromDate = new Date(from);
   if (isNaN(fromDate.getTime())) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Invalid 'from' date-time");
+    throw new AppError(httpStatus.BAD_REQUEST, "Invalid 'from' date-time");
   }
   const toDate = to ? new Date(to) : new Date();
   if (isNaN(toDate.getTime())) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Invalid 'to' date-time");
+    throw new AppError(httpStatus.BAD_REQUEST, "Invalid 'to' date-time");
   }
   if (fromDate > toDate) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "'from' must be before 'to'");
+    throw new AppError(httpStatus.BAD_REQUEST, "'from' must be before 'to'");
   }
   return { fromDate, toDate };
 };

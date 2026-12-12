@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
-import { calculateDiscountedPrice } from "../../../helpers/offerUtils";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
+import { calculateDiscountedPrice } from "../../utils/offerUtils";
 import { TCartOwner } from "./cart.interface";
 
 // Guest carts with no activity for this long are deleted by the daily cron.
@@ -29,11 +29,11 @@ const addToCartInDB = async (
   });
 
   if (!variant) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Variant not found or unavailable");
+    throw new AppError(httpStatus.NOT_FOUND, "Variant not found or unavailable");
   }
 
   if (variant.stock < quantity) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       `Insufficient stock. Only ${variant.stock} available.`,
     );
@@ -50,7 +50,7 @@ const addToCartInDB = async (
     const newQuantity = existingItem.quantity + quantity;
 
     if (variant.stock < newQuantity) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         `Insufficient stock. Only ${variant.stock} available.`,
       );
@@ -190,7 +190,7 @@ const updateCartItemInDB = async (
   const cart = await prisma.cart.findUnique({ where: owner });
 
   if (!cart) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Cart not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Cart not found");
   }
 
   const cartItem = await prisma.cartItem.findFirst({
@@ -199,11 +199,11 @@ const updateCartItemInDB = async (
   });
 
   if (!cartItem) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Cart item not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Cart item not found");
   }
 
   if (cartItem.variant.stock < quantity) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       `Insufficient stock. Only ${cartItem.variant.stock} available.`,
     );
@@ -224,7 +224,7 @@ const removeCartItemFromDB = async (
   const cart = await prisma.cart.findUnique({ where: owner });
 
   if (!cart) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Cart not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Cart not found");
   }
 
   const cartItem = await prisma.cartItem.findFirst({
@@ -232,7 +232,7 @@ const removeCartItemFromDB = async (
   });
 
   if (!cartItem) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Cart item not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Cart item not found");
   }
 
   await prisma.cartItem.delete({ where: { id: cartItemId } });

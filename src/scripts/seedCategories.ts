@@ -1,5 +1,5 @@
 import { CategoryType } from "../../generated/prisma/enums";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../app/lib/prisma";
 import { isRunDirectly, runScript } from "./runScript";
 import { checkNames, readSeedData } from "./seedData";
 

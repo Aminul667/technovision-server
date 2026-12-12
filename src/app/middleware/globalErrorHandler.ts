@@ -1,9 +1,42 @@
 import { NextFunction, Request, Response } from "express";
 import { Prisma } from "../../../generated/prisma/client";
-import httpStatus from "http-status";
-import ApiError from "../error/ApiErrors";
-import config from "../../config";
 import { ZodError } from "zod";
+import AppError from "../errorHelper/AppError";
+import {
+  handlePrismaClientInitializationError,
+  handlePrismaClientKnownRequestError,
+  handlePrismaClientUnknownRequestError,
+  handlePrismaClientValidationError,
+} from "../errorHelper/handlePrismaErrors";
+import { handleZodError } from "../errorHelper/handleZodError";
+import { TSimplifiedError } from "../interfaces/error.interface";
+import config from "../config/env";
+
+// Maps a thrown value onto a status code + client-safe message. Each error
+// family has its own translator in ../errorHelper.
+const simplifyError = (err: unknown): TSimplifiedError => {
+  if (err instanceof AppError) {
+    return {
+      statusCode: err.statusCode,
+      message: err.message || "Internal Server Error",
+    };
+  }
+  if (err instanceof ZodError) return handleZodError(err);
+  if (err instanceof Prisma.PrismaClientValidationError) {
+    return handlePrismaClientValidationError(err);
+  }
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    return handlePrismaClientKnownRequestError(err);
+  }
+  if (err instanceof Prisma.PrismaClientUnknownRequestError) {
+    return handlePrismaClientUnknownRequestError();
+  }
+  if (err instanceof Prisma.PrismaClientInitializationError) {
+    return handlePrismaClientInitializationError(err);
+  }
+
+  return { statusCode: 500, message: "Internal Server Error" };
+};
 
 function errorHandler(
   err: any,
@@ -11,116 +44,15 @@ function errorHandler(
   res: Response,
   next: NextFunction,
 ) {
-  let statusCode = 500;
-  let errorMessage = "Internal Server Error";
-  let errorDetails: any = undefined;
-  // Field-level issues in the shape the client maps onto form fields
-  let errorMessages: { path: string; message: string }[] | undefined;
-
   console.error(`${req.method} ${req.originalUrl} failed:`, err);
 
-  // Custom application errors
-  if (err instanceof ApiError) {
-    statusCode = err.statusCode;
-    errorMessage = err.message || errorMessage;
-  }
+  const { statusCode, message, errorMessages } = simplifyError(err);
 
-  // Zod validation errors
-  else if (err instanceof ZodError) {
-    statusCode = httpStatus.BAD_REQUEST;
-
-    // Strip the request wrapper so paths match form field names
-    // ("body.contactNumber" -> "contactNumber").
-    errorMessages = err.issues.map((issue) => {
-      const segments = issue.path.map(String);
-      if (["body", "query", "params"].includes(segments[0] ?? "")) {
-        segments.shift();
-      }
-      return { path: segments.join("."), message: issue.message };
-    });
-
-    // Lead with the first real problem rather than a generic
-    // "Validation failed", so toasts tell the user what to fix.
-    const [first, ...rest] = errorMessages;
-    errorMessage = first
-      ? rest.length
-        ? `${first.message} (and ${rest.length} more issue${rest.length === 1 ? "" : "s"})`
-        : first.message
-      : "Some of the information provided is invalid.";
-
-    errorDetails = errorMessages;
-  }
-
-  // Prisma validation errors
-  else if (err instanceof Prisma.PrismaClientValidationError) {
-    statusCode = httpStatus.BAD_REQUEST;
-
-    const argErrors = err.message.match(/Argument `(\w+)`[^\n]*/g);
-    if (argErrors) {
-      errorMessage = argErrors.map((line) => line.trim()).join("; ");
-    } else {
-      errorMessage = "Invalid or missing input fields";
-    }
-  }
-
-  // Prisma known request errors
-  else if (err instanceof Prisma.PrismaClientKnownRequestError) {
-    switch (err.code) {
-      case "P2002": {
-        statusCode = httpStatus.CONFLICT;
-        const meta = err.meta as any;
-        const fields =
-          meta?.target ?? meta?.driverAdapterError?.cause?.constraint?.fields;
-        const target = (fields as string[])?.join(", ");
-        errorMessage = target
-          ? `Duplicate value for: ${target}`
-          : "Duplicate key error";
-        break;
-      }
-
-      case "P2025":
-        statusCode = httpStatus.BAD_REQUEST;
-        errorMessage = "Required record not found";
-        break;
-
-      case "P2003":
-        statusCode = httpStatus.BAD_REQUEST;
-        errorMessage = "Foreign key constraint failed";
-        break;
-
-      default:
-        statusCode = httpStatus.BAD_REQUEST;
-        errorMessage = "Database request error";
-    }
-  }
-
-  // Prisma unknown request errors
-  else if (err instanceof Prisma.PrismaClientUnknownRequestError) {
-    statusCode = httpStatus.INTERNAL_SERVER_ERROR;
-    errorMessage = "Error occurred during query execution";
-  }
-
-  // Prisma initialization errors
-  else if (err instanceof Prisma.PrismaClientInitializationError) {
-    switch (err.errorCode) {
-      case "P1000":
-        statusCode = httpStatus.UNAUTHORIZED;
-        errorMessage = "Authentication failed. Please check credentials";
-        break;
-
-      case "P1001":
-        statusCode = httpStatus.SERVICE_UNAVAILABLE;
-        errorMessage = "Cannot reach database server";
-        break;
-
-      default:
-        statusCode = httpStatus.INTERNAL_SERVER_ERROR;
-        errorMessage = "Database initialization failed";
-    }
-  }
+  // Field issues (Zod) are safe to send in every environment.
+  let errorDetails: any = errorMessages;
 
   // Only expose technical details in development, without replacing
-  // details a branch above already mapped (e.g. Zod field issues).
+  // details already mapped above (e.g. Zod field issues).
   if (config.env === "development") {
     errorDetails = {
       ...(errorDetails !== undefined && { issues: errorDetails }),
@@ -134,7 +66,7 @@ function errorHandler(
 
   res.status(statusCode).json({
     success: false,
-    message: errorMessage,
+    message,
     ...(errorMessages && { errorMessages }),
     error: errorDetails,
   });

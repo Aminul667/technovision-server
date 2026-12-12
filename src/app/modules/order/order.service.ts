@@ -1,13 +1,13 @@
 import httpStatus from "http-status";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
-import OutOfStockError from "../../error/OutOfStockError";
-import { calculateDiscountedPrice } from "../../../helpers/offerUtils";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
+import OutOfStockError from "../../errorHelper/OutOfStockError";
+import { calculateDiscountedPrice } from "../../utils/offerUtils";
 import { NotificationType, Order, OrderItem, OrderStatus, Prisma } from "../../../../generated/prisma/client";
-import { stripe } from "../../../lib/stripe";
+import { stripe } from "../../lib/stripe";
 import { TCreateOrderInput } from "./order.interface";
 import { IQueryParams } from "../../interfaces/query.interface";
-import { QueryBuilder } from "../../utils/QueryBuilder";
+import { QueryBuilder } from "../../utils/queryBuilder";
 import {
   orderFilterableFields,
   orderListRelationFields,
@@ -22,12 +22,12 @@ import {
   userPaymentNumericSearchableFields,
   userPaymentSearchableFields,
   vatIncludedIn,
-} from "./order.constant";
-import { InvoiceService } from "../Invoice/invoice.service";
+} from "./order.constants";
+import { InvoiceService } from "../invoice/invoice.service";
 import {
   formatOrderNumber,
   normalizeOrderNumberSearch,
-} from "../../../helpers/orderNumber";
+} from "../../utils/orderNumber";
 import {
   recordStatusChange,
   StatusActor,
@@ -35,9 +35,9 @@ import {
   SYSTEM_ACTORS,
 } from "./order.statusHistory";
 import { sendEmail } from "../../utils/email";
-import config from "../../../config";
-import { sumNetRevenue } from "../../../helpers/revenue";
-import { startOfUkDay } from "../../../helpers/ukTime";
+import config from "../../config/env";
+import { sumNetRevenue } from "../../utils/revenue";
+import { startOfUkDay } from "../../utils/ukTime";
 
 const createOrderFromCart = async (
   userId: string,
@@ -96,7 +96,7 @@ const createOrderFromCart = async (
   });
 
   if (!cart || cart.cartItems.length === 0) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Cart is empty");
+    throw new AppError(httpStatus.BAD_REQUEST, "Cart is empty");
   }
 
   // Validate all items before touching anything
@@ -104,14 +104,14 @@ const createOrderFromCart = async (
     const { variant } = item;
 
     if (variant.isDeleted || !variant.isActive) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         `"${variant.sku}" is no longer available`,
       );
     }
 
     if (variant.stock < item.quantity) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         `Insufficient stock for "${variant.sku}". Only ${variant.stock} available.`,
       );
@@ -660,7 +660,7 @@ const getOrderByIdFromDB = async (userId: string, orderId: string) => {
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
 
   return order;
@@ -673,11 +673,11 @@ const cancelOrderInDB = async (userId: string, orderId: string) => {
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
 
   if (order.status !== OrderStatus.PENDING) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       `Cannot cancel an order with status "${order.status}"`,
     );
@@ -724,7 +724,7 @@ const ALLOWED_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
 const getOrderStatsForAdmin = async () => {
   const thirtyDaysAgo = startOfUkDay(new Date(), -30);
 
-  // Revenue = charged − refunded over paid orders (helpers/revenue.ts), the
+  // Revenue = charged − refunded over paid orders (utils/revenue.ts), the
   // same figure the dashboard shows.
   const [byStatus, revenueAllTime, revenueLast30Days] = await Promise.all([
     prisma.order.groupBy({
@@ -837,7 +837,7 @@ const getOrderByIdForAdmin = async (orderId: string) => {
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
 
   return order;
@@ -870,12 +870,12 @@ const updateOrderStatusByAdmin = async (
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
 
   const allowed = ALLOWED_TRANSITIONS[order.status];
   if (!allowed.includes(newStatus)) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       `Cannot transition from "${order.status}" to "${newStatus}". Allowed: [${allowed.join(", ") || "none"}]`,
     );
@@ -982,7 +982,7 @@ const updateOrderDetailsByAdmin = async (
     select: { id: true },
   });
   if (!exists) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
 
   const { customerNote, serials } = input;
@@ -1028,16 +1028,16 @@ const refundOrderByAdmin = async (
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
   if (!order.paymentIntentId || !order.paidAt) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This order has no captured payment to refund",
     );
   }
   if (order.status === OrderStatus.REFUNDED) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This order has already been fully refunded",
     );
@@ -1046,7 +1046,7 @@ const refundOrderByAdmin = async (
   const refundDeadline = new Date(order.createdAt);
   refundDeadline.setMonth(refundDeadline.getMonth() + REFUND_WINDOW_MONTHS);
   if (new Date() > refundDeadline) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       `Refunds are only possible within ${REFUND_WINDOW_MONTHS} months of the order date. This order was placed on ${order.createdAt.toISOString().slice(0, 10)} and is no longer refundable.`,
     );
@@ -1062,13 +1062,13 @@ const refundOrderByAdmin = async (
       : remainingPence;
 
   if (amountPence <= 0) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "Refund amount must be greater than zero",
     );
   }
   if (amountPence > remainingPence) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       `Refund amount exceeds the remaining refundable balance of £${(remainingPence / 100).toFixed(2)}`,
     );
@@ -1080,13 +1080,13 @@ const refundOrderByAdmin = async (
   for (const line of restock) {
     const item = itemsById.get(line.orderItemId);
     if (!item) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         `Order item "${line.orderItemId}" does not belong to this order`,
       );
     }
     if (line.quantity > item.quantity) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         `Cannot restock ${line.quantity} of "${item.sku}" — only ${item.quantity} were ordered`,
       );
@@ -1642,11 +1642,11 @@ const getPaymentDetailForAdmin = async (orderId: string) => {
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Payment not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Payment not found");
   }
 
   if (!order.paymentIntentId) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This order has no payment record",
     );
@@ -1806,11 +1806,11 @@ const getPaymentDetailByIdForUser = async (
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Payment not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Payment not found");
   }
 
   if (!order.paymentIntentId) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This order has no payment record",
     );
@@ -1875,7 +1875,7 @@ const addOrderNoteByAdmin = async (
   });
 
   if (!order) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   }
 
   return prisma.orderNote.create({

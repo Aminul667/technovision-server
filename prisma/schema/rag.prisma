@@ -1,5 +1,5 @@
 // One embedding per product, used by the AI shopping assistant and the
-// "similar products" endpoint (src/app/modules/Rag).
+// "similar products" endpoint (src/app/modules/rag).
 //
 // Only descriptive text is embedded (title, brand, category, specs,
 // description). Price, stock and offers are deliberately left out — they are

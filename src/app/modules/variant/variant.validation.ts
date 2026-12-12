@@ -1,6 +1,6 @@
 import z from "zod";
 import { ProductCondition } from "../../../../generated/prisma/enums";
-import { zFromPrismaEnum } from "../../../helpers/zPrismaUtils";
+import { zFromPrismaEnum } from "../../utils/zPrismaUtils";
 
 const createVariantValidationSchema = z.object({
   body: z.object({

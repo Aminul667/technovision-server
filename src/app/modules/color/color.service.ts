@@ -1,10 +1,10 @@
 import httpStatus from "http-status";
 import { Color, Prisma } from "../../../../generated/prisma/client";
-import ApiError from "../../error/ApiErrors";
-import { prisma } from "../../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
+import { prisma } from "../../lib/prisma";
 import { IQueryParams } from "../../interfaces/query.interface";
-import { QueryBuilder } from "../../utils/QueryBuilder";
-import { colorFilterableFields, colorSearchableFields } from "./color.constant";
+import { QueryBuilder } from "../../utils/queryBuilder";
+import { colorFilterableFields, colorSearchableFields } from "./color.constants";
 import { TColor, TUpdateColor } from "./color.interface";
 
 const addColorIntoDB = async (payload: TColor) => {
@@ -42,7 +42,7 @@ const getColorByIdFromDB = async (colorId: string) => {
   });
 
   if (!result) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Color not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Color not found");
   }
 
   return result;
@@ -57,7 +57,7 @@ const updateColorByIdIntoDB = async (
   });
 
   if (!existingColor) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Color not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Color not found");
   }
 
   const defined = Object.fromEntries(
@@ -79,7 +79,7 @@ const deleteColorByIdFromDB = async (colorId: string) => {
   });
 
   if (!existingColor) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Color not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Color not found");
   }
 
   const result = await prisma.color.delete({

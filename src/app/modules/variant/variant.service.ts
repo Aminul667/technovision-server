@@ -1,19 +1,19 @@
 import { Prisma, ProductVariant } from "../../../../generated/prisma/client";
-import { recalculateProductDiscountedPrice } from "../../../helpers/offerUtils";
-import { zodToPrisma } from "../../../helpers/zPrismaUtils";
-import { prisma } from "../../../lib/prisma";
+import { recalculateProductDiscountedPrice } from "../../utils/offerUtils";
+import { zodToPrisma } from "../../utils/zPrismaUtils";
+import { prisma } from "../../lib/prisma";
 import { IQueryParams } from "../../interfaces/query.interface";
-import { QueryBuilder } from "../../utils/QueryBuilder";
-import ApiError from "../../error/ApiErrors";
+import { QueryBuilder } from "../../utils/queryBuilder";
+import AppError from "../../errorHelper/AppError";
 import { TUpdateVariant, TVariant } from "./variant.interface";
 import {
   variantFilterableFields,
   variantNumericSearchableFields,
   variantSearchableFields,
-} from "./variant.constant";
+} from "./variant.constants";
 import httpStatus from "http-status";
 import { mapVariantWithOffer, variantWithOfferInclude } from "./variant.utils";
-import { RagIndexing } from "../Rag/rag.indexing";
+import { RagIndexing } from "../rag/rag.indexing";
 
 const addVariantIntoDB = async (payload: TVariant) => {
   const existingProduct = await prisma.product.findUnique({
@@ -24,7 +24,7 @@ const addVariantIntoDB = async (payload: TVariant) => {
   });
 
   if (!existingProduct) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Sorry the product doesn't exist");
+    throw new AppError(httpStatus.NOT_FOUND, "Sorry the product doesn't exist");
   }
 
   const duplicateSku = await prisma.productVariant.findFirst({
@@ -33,7 +33,7 @@ const addVariantIntoDB = async (payload: TVariant) => {
   });
 
   if (duplicateSku) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.CONFLICT,
       "A variant with this SKU already exists",
     );
@@ -93,7 +93,7 @@ const getAllVariantsByProductIdFromDB = async (
   });
 
   if (!existingProduct) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Sorry the product doesn't exist");
+    throw new AppError(httpStatus.NOT_FOUND, "Sorry the product doesn't exist");
   }
 
   const variants = await prisma.productVariant.findMany({
@@ -112,7 +112,7 @@ const getSingleVariantByIdFromDB = async (variantId: string) => {
   });
 
   if (!result) {
-    throw new ApiError(httpStatus.NOT_FOUND, "The variant doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "The variant doesn't exist!");
   }
 
   return mapVariantWithOffer(result);
@@ -130,7 +130,7 @@ const updateVariantByIdIntoDB = async (
   });
 
   if (!existingVariant) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Variant doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Variant doesn't exist!");
   }
 
   if (payload.sku) {
@@ -140,7 +140,7 @@ const updateVariantByIdIntoDB = async (
     });
 
     if (duplicateSku) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.CONFLICT,
         "A variant with this SKU already exists",
       );

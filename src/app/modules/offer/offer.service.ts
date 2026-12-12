@@ -1,7 +1,7 @@
-import { recalculateProductDiscountedPrice } from "../../../helpers/offerUtils";
-import { zodToPrisma } from "../../../helpers/zPrismaUtils";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { recalculateProductDiscountedPrice } from "../../utils/offerUtils";
+import { zodToPrisma } from "../../utils/zPrismaUtils";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 import { TAssignOffer, TOffer, TUnassignOffer, TUpdateOffer } from "./offer.interface";
 import httpStatus from "http-status";
 
@@ -53,7 +53,7 @@ const getAllOffersFromDB = async () => {
 };
 
 // Headline numbers for the admin offers page. "Discounted now" uses the same
-// rule as the price calculation (helpers/offerUtils): offer active, assignment
+// rule as the price calculation (utils/offerUtils): offer active, assignment
 // started and not ended. Assignments on deleted variants are ignored.
 const getOfferStatsFromDB = async () => {
   const now = new Date();
@@ -106,7 +106,7 @@ const getSingleOfferByIdFromDB = async (offerId: string) => {
   });
 
   if (!result) {
-    throw new ApiError(httpStatus.NOT_FOUND, "The offer doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "The offer doesn't exist!");
   }
 
   return result;
@@ -122,7 +122,7 @@ const updateOfferByIdIntoDB = async (
   });
 
   if (!existingOffer) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
   }
 
   const result = await prisma.offer.update({
@@ -147,7 +147,7 @@ const changeActiveStatusOfferByIdFromDB = async (
   });
 
   if (!existingOffer) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
   }
 
   const productIds = await getProductIdsByOfferId(offerId);
@@ -169,7 +169,7 @@ const deleteOfferByIdFromDB = async (offerId: string) => {
   });
 
   if (!existingOffer) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
   }
 
   const productIds = await getProductIdsByOfferId(offerId);
@@ -196,11 +196,11 @@ const assignOfferToVariants = async (
   });
 
   if (!offer) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
   }
 
   if (!offer.isActive) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Cannot assign an inactive offer.");
+    throw new AppError(httpStatus.BAD_REQUEST, "Cannot assign an inactive offer.");
   }
 
   // Validate all variant IDs exist
@@ -210,7 +210,7 @@ const assignOfferToVariants = async (
   });
 
   if (existingVariants.length !== variantIds.length) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.NOT_FOUND,
       "One or more variant IDs are invalid",
     );
@@ -276,7 +276,7 @@ const unassignOfferFromVariants = async (
   });
 
   if (!offer) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Offer doesn't exist!");
   }
 
   // Get product IDs for recalculation before deleting

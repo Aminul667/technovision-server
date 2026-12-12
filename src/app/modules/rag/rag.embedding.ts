@@ -1,5 +1,5 @@
-import config from "../../../config";
-import { getOpenAI } from "../../../lib/openai";
+import config from "../../config/env";
+import { getOpenAI } from "../../lib/openai";
 
 // OpenAI accepts up to 2048 inputs per request; 100 keeps each request small
 // enough to finish well inside a serverless timeout.

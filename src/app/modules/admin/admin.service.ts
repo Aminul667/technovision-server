@@ -1,5 +1,5 @@
-import { zodToPrisma } from "../../../helpers/zPrismaUtils";
-import { prisma } from "../../../lib/prisma";
+import { zodToPrisma } from "../../utils/zPrismaUtils";
+import { prisma } from "../../lib/prisma";
 import { TCategory } from "./admin.interface";
 
 const addCatagoryIntoDB = async (payload: TCategory) => {

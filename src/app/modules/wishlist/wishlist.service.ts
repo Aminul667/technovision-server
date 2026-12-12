@@ -1,7 +1,7 @@
 import httpStatus from "http-status";
 import { Prisma, Status } from "../../../../generated/prisma/client";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 
 // Product card fields surfaced for each wishlist entry
 const productCardSelect = {
@@ -28,7 +28,7 @@ const addToWishlistInDB = async (userId: string, productId: string) => {
   });
 
   if (!product) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Product not found or unavailable");
+    throw new AppError(httpStatus.NOT_FOUND, "Product not found or unavailable");
   }
 
   // Idempotent: re-adding an existing item is a no-op (unique userId+productId)
@@ -65,7 +65,7 @@ const removeFromWishlistInDB = async (userId: string, productId: string) => {
   });
 
   if (!item) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Item not found in wishlist");
+    throw new AppError(httpStatus.NOT_FOUND, "Item not found in wishlist");
   }
 
   await prisma.wishlistItem.delete({ where: { id: item.id } });

@@ -1,7 +1,7 @@
 import express from "express";
 import { AdminController } from "./admin.controller";
-import auth, { UserRole } from "../../middlewares/auth";
-import validateRequest from "../../middlewares/validateRequest";
+import auth, { UserRole } from "../../middleware/auth";
+import validateRequest from "../../middleware/validateRequest";
 import { AdminValidation } from "./admin.validation";
 
 const router = express.Router();

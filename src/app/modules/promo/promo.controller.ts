@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import catchAsync from "../../../shared/catchAsync";
+import catchAsync from "../../shared/catchAsync";
 import { PromoService } from "./promo.service";
-import sendResponse from "../../../shared/sendResponse";
+import sendResponse from "../../shared/sendResponse";
 import httpStatus from "http-status";
 
 const addPromo = catchAsync(async (req: Request, res: Response) => {

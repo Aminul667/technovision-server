@@ -5,9 +5,9 @@ import type {
   ResponseFunctionToolCall,
   ResponseInputItem,
 } from "openai/resources/responses/responses";
-import config from "../../../config";
-import { getOpenAI } from "../../../lib/openai";
-import ApiError from "../../error/ApiErrors";
+import config from "../../config/env";
+import { getOpenAI } from "../../lib/openai";
+import AppError from "../../errorHelper/AppError";
 import { RagSearch } from "./rag.search";
 import { TChatMessage } from "./rag.interface";
 
@@ -217,7 +217,7 @@ const chat = async (messages: TChatMessage[]) => {
         console.error(
           `[rag] OpenAI ${error.status ?? ""} (model ${config.openai.chat_model}): ${error.message}`,
         );
-        throw new ApiError(
+        throw new AppError(
           httpStatus.SERVICE_UNAVAILABLE,
           "The shopping assistant is temporarily unavailable. Please try again later.",
         );
@@ -226,7 +226,7 @@ const chat = async (messages: TChatMessage[]) => {
     }
 
     if (response.error) {
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_GATEWAY,
         `The AI assistant failed: ${response.error.message}`,
       );
@@ -238,7 +238,7 @@ const chat = async (messages: TChatMessage[]) => {
 
     if (!toolCalls.length) {
       if (response.status === "incomplete") {
-        throw new ApiError(
+        throw new AppError(
           httpStatus.BAD_GATEWAY,
           "The AI assistant's reply was cut off. Please try again.",
         );
@@ -279,7 +279,7 @@ const chat = async (messages: TChatMessage[]) => {
   }
 
   // Unreachable: the last step forbids tool calls.
-  throw new ApiError(
+  throw new AppError(
     httpStatus.BAD_GATEWAY,
     "The AI assistant could not finish. Please try again.",
   );

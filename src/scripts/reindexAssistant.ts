@@ -1,5 +1,5 @@
-import { RagIndexing } from "../app/modules/Rag/rag.indexing";
-import { isOpenAIConfigured } from "../lib/openai";
+import { RagIndexing } from "../app/modules/rag/rag.indexing";
+import { isOpenAIConfigured } from "../app/lib/openai";
 import { isRunDirectly, runScript } from "./runScript";
 
 // Builds or refreshes the AI shopping assistant's product index.

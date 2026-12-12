@@ -1,6 +1,6 @@
 import { Status } from "../../../../generated/prisma/client";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 import { TFeaturePromo, TPromo, TUpdatePromo } from "./promo.interface";
 import httpStatus from "http-status";
 
@@ -87,7 +87,7 @@ const getSinglePromoByIdFromDB = async (promoId: string) => {
   });
 
   if (!result) {
-    throw new ApiError(httpStatus.NOT_FOUND, "The promo doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "The promo doesn't exist!");
   }
 
   return result;
@@ -103,7 +103,7 @@ const updatePromoByIdIntoDB = async (
   });
 
   if (!existingPromo) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
   }
 
   const result = await prisma.promoBanner.update({
@@ -126,7 +126,7 @@ const featurePromoByIdIntoDB = async (
   });
 
   if (!existingPromo) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
   }
 
   // Count and update in one transaction so two concurrent requests
@@ -138,7 +138,7 @@ const featurePromoByIdIntoDB = async (
       });
 
       if (featuredCount >= 2) {
-        throw new ApiError(
+        throw new AppError(
           httpStatus.BAD_REQUEST,
           "Two featured promos already exist!",
         );
@@ -161,7 +161,7 @@ const changeStatusPromoByIdFromDB = async (promoId: string, status: Status) => {
   });
 
   if (!existingPromo) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
   }
 
   const result = await prisma.promoBanner.update({
@@ -179,7 +179,7 @@ const deletePromoByIdFromDB = async (promoId: string) => {
   });
 
   if (!existingPromo) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
+    throw new AppError(httpStatus.NOT_FOUND, "Promo doesn't exist!");
   }
 
   const result = await prisma.promoBanner.delete({

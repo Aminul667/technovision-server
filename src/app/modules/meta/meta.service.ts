@@ -1,7 +1,7 @@
 import status from "http-status";
-import { prisma } from "../../../lib/prisma";
-import config from "../../../config";
-import ApiError from "../../error/ApiErrors";
+import { prisma } from "../../lib/prisma";
+import config from "../../config/env";
+import AppError from "../../errorHelper/AppError";
 import { sendEmail } from "../../utils/email";
 import { TContactFormInput } from "./meta.interface";
 
@@ -67,7 +67,7 @@ const sendContactMessage = async (payload: TContactFormInput) => {
   const recipient = config.admin.email || config.emailSender.email;
 
   if (!recipient) {
-    throw new ApiError(
+    throw new AppError(
       status.INTERNAL_SERVER_ERROR,
       "Contact recipient is not configured.",
     );

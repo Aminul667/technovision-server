@@ -1,6 +1,6 @@
-import { zodToPrisma } from "../../../helpers/zPrismaUtils";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { zodToPrisma } from "../../utils/zPrismaUtils";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 import { TCategory, TReorderCategories } from "./category.interface";
 import httpStatus from "http-status";
 
@@ -27,7 +27,7 @@ const getCategoryByIdFromDB = async (categoryId: string) => {
   });
 
   if(!result) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Category not found with the provided ID");
+    throw new AppError(httpStatus.NOT_FOUND, "Category not found with the provided ID");
   }
 
   return result;
@@ -89,7 +89,7 @@ const reorderCategoriesIntoDB = async (payload: TReorderCategories) => {
   });
 
   if (existingCount !== orderedIds.length) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.NOT_FOUND,
       "One or more category IDs were not found",
     );

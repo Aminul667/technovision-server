@@ -1,8 +1,8 @@
 import express from "express";
 import { ColorController } from "./color.controller";
-import validateRequest from "../../middlewares/validateRequest";
+import validateRequest from "../../middleware/validateRequest";
 import { ColorValidation } from "./color.validation";
-import auth, { UserRole } from "../../middlewares/auth";
+import auth, { UserRole } from "../../middleware/auth";
 
 const router = express.Router();
 

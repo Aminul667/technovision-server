@@ -3,7 +3,7 @@ model Order {
     displayId Int         @unique @default(autoincrement())
     // Customer-facing number shown everywhere, e.g. "TV261111N21" =
     // TV + yymmdd (UK date placed) + N + displayId. Set once at creation by
-    // formatOrderNumber (src/helpers/orderNumber.ts); never changes.
+    // formatOrderNumber (src/app/utils/orderNumber.ts); never changes.
     orderNumber String      @unique
     userId    String
     // Amount charged = item totals (VAT-inclusive prices).
@@ -12,7 +12,7 @@ model Order {
 
     // VAT shown to the customer: 20% of the subtotal (Σ unitPrice ×
     // quantity, before offer discounts). Display only, never subtracted.
-    // See vatIncludedIn in order.constant.ts.
+    // See vatIncludedIn in order.constants.ts.
     vatAmount Float @default(0)
 
     // Cumulative amount refunded so far (cache of the OrderRefund rows).

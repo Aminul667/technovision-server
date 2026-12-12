@@ -1,8 +1,8 @@
 import { createHash } from "crypto";
 import { Prisma } from "../../../../generated/prisma/client";
-import config from "../../../config";
-import { prisma } from "../../../lib/prisma";
-import { isOpenAIConfigured } from "../../../lib/openai";
+import config from "../../config/env";
+import { prisma } from "../../lib/prisma";
+import { isOpenAIConfigured } from "../../lib/openai";
 import { RagEmbedding } from "./rag.embedding";
 
 // Everything the embedded text is built from. Price, stock and offers are

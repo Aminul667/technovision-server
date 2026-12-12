@@ -1,5 +1,5 @@
 import { Prisma } from "../../../../generated/prisma/client";
-import { prisma } from "../../../lib/prisma";
+import { prisma } from "../../lib/prisma";
 
 type TNotificationQuery = {
   page?: string;

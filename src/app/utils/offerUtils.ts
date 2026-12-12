@@ -1,4 +1,4 @@
-import { OfferType } from "../../generated/prisma/client";
+import { OfferType } from "../../../generated/prisma/client";
 import { prisma } from "../lib/prisma";
 
 type AssignmentData = {

@@ -1,6 +1,6 @@
 import z from "zod";
 import { CategoryType } from "../../../../generated/prisma/enums";
-import { zFromPrismaEnum } from "../../../helpers/zPrismaUtils";
+import { zFromPrismaEnum } from "../../utils/zPrismaUtils";
 
 const categoryValidationSchema = z.object({
   body: z.object({

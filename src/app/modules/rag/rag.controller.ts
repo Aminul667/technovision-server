@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import httpStatus from "http-status";
-import config from "../../../config";
-import { prisma } from "../../../lib/prisma";
-import catchAsync from "../../../shared/catchAsync";
-import sendResponse from "../../../shared/sendResponse";
+import config from "../../config/env";
+import { prisma } from "../../lib/prisma";
+import catchAsync from "../../shared/catchAsync";
+import sendResponse from "../../shared/sendResponse";
 import { RagAssistant } from "./rag.assistant";
 import { RagIndexing } from "./rag.indexing";
 import { RagSearch } from "./rag.search";

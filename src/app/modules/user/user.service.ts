@@ -1,14 +1,14 @@
 import httpStatus from "http-status";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 import {
   Order,
   Prisma,
   User,
 } from "../../../../generated/prisma/client";
 import { IQueryParams } from "../../interfaces/query.interface";
-import { QueryBuilder } from "../../utils/QueryBuilder";
-import { normalizeOrderNumberSearch } from "../../../helpers/orderNumber";
+import { QueryBuilder } from "../../utils/queryBuilder";
+import { normalizeOrderNumberSearch } from "../../utils/orderNumber";
 import {
   ALLOWED_USER_STATUSES,
   UserAccountStatus,
@@ -18,7 +18,7 @@ import {
   userOrderNumericSearchableFields,
   userOrderSearchableFields,
   userSearchableFields,
-} from "./user.constant";
+} from "./user.constants";
 
 const userSelectForAdmin = {
   id: true,
@@ -109,12 +109,12 @@ const getCustomerByIdForAdmin = async (userId: string) => {
   });
 
   if (!user) {
-    throw new ApiError(httpStatus.NOT_FOUND, "User not found");
+    throw new AppError(httpStatus.NOT_FOUND, "User not found");
   }
 
   const [paidAggregate, allOrdersAggregate, recentOrders] = await Promise.all([
     // Every paid order, whatever its status now — refunds are subtracted
-    // below (same definition as the dashboards, see helpers/revenue.ts).
+    // below (same definition as the dashboards, see utils/revenue.ts).
     prisma.order.aggregate({
       where: { userId, paidAt: { not: null } },
       _sum: { total: true, refundedAmount: true },
@@ -168,7 +168,7 @@ const getCustomerOrderHistoryForAdmin = async (
     select: { id: true },
   });
   if (!exists) {
-    throw new ApiError(httpStatus.NOT_FOUND, "User not found");
+    throw new AppError(httpStatus.NOT_FOUND, "User not found");
   }
 
   const { from, to, minTotal, maxTotal, ...restQuery } = query;
@@ -220,11 +220,11 @@ const updateCustomerStatusByAdmin = async (
   status: UserAccountStatus,
 ) => {
   if (!ALLOWED_USER_STATUSES.includes(status)) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Invalid status value");
+    throw new AppError(httpStatus.BAD_REQUEST, "Invalid status value");
   }
 
   if (actorId === userId) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "You cannot change your own status.",
     );
@@ -235,12 +235,12 @@ const updateCustomerStatusByAdmin = async (
     select: { id: true, status: true, role: true },
   });
   if (!user) {
-    throw new ApiError(httpStatus.NOT_FOUND, "User not found");
+    throw new AppError(httpStatus.NOT_FOUND, "User not found");
   }
 
   // Otherwise an admin could ban the super admin and lock them out.
   if (user.role === "SUPER_ADMIN") {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.FORBIDDEN,
       "A super admin's status can't be changed.",
     );
@@ -249,7 +249,7 @@ const updateCustomerStatusByAdmin = async (
   // Banning/suspending an admin is a super-admin action; admins can only
   // change the status of customers.
   if (user.role === "ADMIN" && actorRole !== "SUPER_ADMIN") {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.FORBIDDEN,
       "Only a super admin can change an admin's status.",
     );

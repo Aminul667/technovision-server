@@ -1,5 +1,5 @@
 import { OfferType } from "../../../../generated/prisma/client";
-import { calculateDiscountedPrice } from "../../../helpers/offerUtils";
+import { calculateDiscountedPrice } from "../../utils/offerUtils";
 
 export const variantWithOfferInclude = {
   product: {

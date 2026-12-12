@@ -1,5 +1,5 @@
 import express from "express";
-import auth, { UserRole } from "../../middlewares/auth";
+import auth, { UserRole } from "../../middleware/auth";
 import { NotificationController } from "./notification.controller";
 
 const router = express.Router();

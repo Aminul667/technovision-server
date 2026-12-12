@@ -1,6 +1,6 @@
 import httpStatus from "http-status";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 import { TConfirmUploadFile, TUploadRequestFile } from "./media.interface";
 import {
   createPresignedUploadUrl,
@@ -8,14 +8,14 @@ import {
   getPublicUrl,
   headR2Object,
   listR2Objects,
-} from "../../../config/r2.config";
+} from "../../config/r2.config";
 import {
   ALLOWED_MEDIA_TYPES,
   altFromFileName,
   buildMediaKey,
   MAX_MEDIA_FILE_SIZE,
   MEDIA_KEY_PREFIX,
-} from "../../../config/file.utils";
+} from "../../utils/file.utils";
 
 const UPLOAD_URL_TTL_SECONDS = 300;
 
@@ -70,7 +70,7 @@ const confirmUploadsIntoDB = async (files: TConfirmUploadFile[]) => {
     select: { key: true },
   });
   if (existing.length > 0) {
-    throw new ApiError(httpStatus.CONFLICT, "These files are already saved.");
+    throw new AppError(httpStatus.CONFLICT, "These files are already saved.");
   }
 
   const checks = await Promise.allSettled(
@@ -118,7 +118,7 @@ const confirmUploadsIntoDB = async (files: TConfirmUploadFile[]) => {
 
   if (failure) {
     await discardObjects(keys);
-    throw new ApiError(httpStatus.BAD_REQUEST, failure);
+    throw new AppError(httpStatus.BAD_REQUEST, failure);
   }
 
   try {
@@ -173,14 +173,14 @@ const deleteMediaByIdFromDB = async (mediaId: string) => {
   const media = await prisma.media.findUnique({ where: { id: mediaId } });
 
   if (!media) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Media not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Media not found");
   }
 
   // Deleting an image that is still displayed somewhere would leave broken
   // images behind, so refuse until it is replaced there.
   const usage = await findMediaUsage(media.url);
   if (usage.length > 0) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.CONFLICT,
       `This image is still used by ${usage.join(", ")}. Replace it there first.`,
     );

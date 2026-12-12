@@ -3,9 +3,9 @@ import ejs from "ejs";
 import status from "http-status";
 import nodemailer from "nodemailer";
 import path from "path";
-import ApiError from "../error/ApiErrors";
-import config from "../../config";
-import { brand, BRAND_INLINE_IMAGES } from "../../config/brand";
+import AppError from "../errorHelper/AppError";
+import config from "../config/env";
+import { brand, BRAND_INLINE_IMAGES } from "../config/brand";
 
 const transporter = nodemailer.createTransport({
   host: config.emailSender.smtp_host,
@@ -85,6 +85,6 @@ export const sendEmail = async ({
     // console.error so the root cause (ENOENT, SMTP auth, …) shows up at
     // ERROR level in Vercel logs instead of being hidden as an info line.
     console.error("Email Sending Error", error);
-    throw new ApiError(status.INTERNAL_SERVER_ERROR, "Failed to send email");
+    throw new AppError(status.INTERNAL_SERVER_ERROR, "Failed to send email");
   }
 };

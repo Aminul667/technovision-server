@@ -1,8 +1,8 @@
 import express from "express";
 import { MetaController } from "./meta.controller";
-import validateRequest from "../../middlewares/validateRequest";
+import validateRequest from "../../middleware/validateRequest";
 import { MetaValidation } from "./meta.validation";
-import { createRateLimiter } from "../../middlewares/rateLimiter";
+import { createRateLimiter } from "../../middleware/rateLimiter";
 
 const router = express.Router();
 

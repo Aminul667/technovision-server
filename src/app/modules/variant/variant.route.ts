@@ -1,6 +1,6 @@
 import express from "express";
-import auth, { UserRole } from "../../middlewares/auth";
-import validateRequest from "../../middlewares/validateRequest";
+import auth, { UserRole } from "../../middleware/auth";
+import validateRequest from "../../middleware/validateRequest";
 import { VariantValidation } from "./variant.validation";
 import { VariantController } from "./variant.controller";
 

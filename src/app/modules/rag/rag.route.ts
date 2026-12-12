@@ -1,7 +1,7 @@
 import express from "express";
-import auth, { UserRole } from "../../middlewares/auth";
-import { createRateLimiter } from "../../middlewares/rateLimiter";
-import validateRequest from "../../middlewares/validateRequest";
+import auth, { UserRole } from "../../middleware/auth";
+import { createRateLimiter } from "../../middleware/rateLimiter";
+import validateRequest from "../../middleware/validateRequest";
 import { RagController } from "./rag.controller";
 import { RagValidation } from "./rag.validation";
 

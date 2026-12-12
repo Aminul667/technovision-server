@@ -1,6 +1,6 @@
 import { Prisma, Status } from "../../../../generated/prisma/client";
-import { prisma } from "../../../lib/prisma";
-import { mapVariantWithOffer } from "../Variant/variant.utils";
+import { prisma } from "../../lib/prisma";
+import { mapVariantWithOffer } from "../variant/variant.utils";
 import { RagEmbedding } from "./rag.embedding";
 
 export type TProductSearchParams = {

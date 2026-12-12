@@ -3,32 +3,55 @@ import path from "path";
 
 dotenv.config({ path: path.join(process.cwd(), ".env") });
 
+const REQUIRED_ENV_VARS = [
+  "DATABASE_URL",
+  "BETTER_AUTH_SECRET",
+  "STRIPE_CLIENT_SECRET",
+] as const;
+
+const RECOMMENDED_ENV_VARS = [
+  "APP_URL",
+  "BETTER_AUTH_URL",
+  "STRIPE_WEBHOOK_SECRET",
+  "EMAIL_SENDER_SMTP_USER",
+  "EMAIL_SENDER_SMTP_PASS",
+  "EMAIL_SENDER_SMTP_HOST",
+  "EMAIL_SENDER_SMTP_PORT",
+] as const;
+
+const isMissing = (name: string) => !process.env[name]?.trim();
+
+const missingRequired = REQUIRED_ENV_VARS.filter(isMissing);
+if (missingRequired.length) {
+  throw new Error(
+    `Missing required environment variable(s): ${missingRequired.join(", ")}. See .env.example.`,
+  );
+}
+
+const missingRecommended = RECOMMENDED_ENV_VARS.filter(isMissing);
+if (missingRecommended.length) {
+  console.warn(
+    `Environment variable(s) not set: ${missingRecommended.join(", ")}. Related features will not work.`,
+  );
+}
+
 export default {
   env: process.env.NODE_ENV,
   port: process.env.PORT,
+  database_url: process.env.DATABASE_URL as string,
   better_auth_secret: process.env.BETTER_AUTH_SECRET,
   better_auth_url: process.env.BETTER_AUTH_URL,
-  // Customer-facing brand name used in transactional emails. Override via
-  // APP_NAME; falls back to a neutral default so nothing ships as a placeholder.
   app_name: process.env.APP_NAME || "Techno Vision",
   app_url: process.env.APP_URL,
-  // Allow one or more comma-separated frontend origins (storefront, admin, …)
-  // for CORS and better-auth trustedOrigins.
   app_urls: (process.env.APP_URL || "http://localhost:3000")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
-  // Credentials for the super admin account created by `pnpm seed:super-admin`
-  // (src/scripts/seedSuperAdmin.ts).
-  // Note: `email` doubles as the inbox that receives contact-form submissions
-  // (falls back to the SMTP sender when unset).
   admin: {
     name: process.env.ADMIN_NAME,
     email: process.env.ADMIN_EMAIL,
     password: process.env.ADMIN_PASS,
   },
-  // Bearer token guarding cron-only routes. Vercel Cron sends it automatically
-  // when a CRON_SECRET env var is set on the project.
   cron_secret: process.env.CRON_SECRET,
   google_client_id: process.env.GOOGLE_CLIENT_ID,
   google_client_secret: process.env.GOOGLE_CLIENT_SECRET,
@@ -46,19 +69,12 @@ export default {
   gemini: {
     gemini_api_key: process.env.GEMINI_API_KEY,
   },
-  // AI shopping assistant (src/app/modules/Rag). Without an API key the
-  // assistant endpoints return 503 and product saves skip re-indexing; the
-  // rest of the app is unaffected.
   openai: {
     api_key: process.env.OPENAI_API_KEY,
-    // Changing the embedding model requires a full re-index; changing to a
-    // model with a different dimension also needs a migration (rag.prisma).
-    embedding_model: process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small",
+    embedding_model:
+      process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small",
     chat_model: process.env.OPENAI_CHAT_MODEL || "gpt-6-luna",
   },
-  // Cloudflare R2 (S3-compatible). Files are uploaded straight from the
-  // browser via presigned URLs; public_url is the bucket's custom domain
-  // (e.g. https://media.example.com), without a trailing slash.
   r2: {
     account_id: process.env.R2_ACCOUNT_ID,
     access_key_id: process.env.R2_ACCESS_KEY_ID,

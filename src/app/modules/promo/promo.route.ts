@@ -1,6 +1,6 @@
 import express from "express";
-import auth, { UserRole } from "../../middlewares/auth";
-import validateRequest from "../../middlewares/validateRequest";
+import auth, { UserRole } from "../../middleware/auth";
+import validateRequest from "../../middleware/validateRequest";
 import { PromoValidation } from "./promo.validation";
 import { PromoController } from "./promo.controller";
 

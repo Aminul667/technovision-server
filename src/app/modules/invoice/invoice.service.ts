@@ -1,9 +1,9 @@
 import httpStatus from "http-status";
 import { Prisma } from "../../../../generated/prisma/client";
-import { brand } from "../../../config/brand";
-import { prisma } from "../../../lib/prisma";
-import { stripe } from "../../../lib/stripe";
-import ApiError from "../../error/ApiErrors";
+import { brand } from "../../config/brand";
+import { prisma } from "../../lib/prisma";
+import { stripe } from "../../lib/stripe";
+import AppError from "../../errorHelper/AppError";
 import { InvoiceSnapshot, InvoiceView } from "./invoice.interface";
 import { renderInvoicePdf } from "./invoice.pdf";
 
@@ -59,7 +59,7 @@ const buildSnapshot = async (orderId: string): Promise<InvoiceSnapshot> => {
       user: { select: { name: true, email: true } },
     },
   });
-  if (!order) throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+  if (!order) throw new AppError(httpStatus.NOT_FOUND, "Order not found");
 
   const subtotal = order.orderItems.reduce((n, i) => n + i.unitPrice * i.quantity, 0);
   const discount = order.orderItems.reduce((n, i) => n + i.discount * i.quantity, 0);
@@ -128,9 +128,9 @@ const ensureInvoiceForOrder = async (orderId: string) => {
     where: { id: orderId },
     select: { paidAt: true },
   });
-  if (!order) throw new ApiError(httpStatus.NOT_FOUND, "Order not found");
+  if (!order) throw new AppError(httpStatus.NOT_FOUND, "Order not found");
   if (!order.paidAt) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "An invoice is available once the order has been paid.",
     );
@@ -200,7 +200,7 @@ const getInvoiceView = async (
       },
     },
   });
-  if (!order) throw new ApiError(httpStatus.NOT_FOUND, "Invoice not found");
+  if (!order) throw new AppError(httpStatus.NOT_FOUND, "Invoice not found");
 
   const invoice = await ensureInvoiceForOrder(orderId);
 

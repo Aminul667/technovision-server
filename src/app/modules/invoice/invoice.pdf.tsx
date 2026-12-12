@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 import type { Styles } from "@react-pdf/renderer";
-import { brand } from "../../../config/brand";
-import { VAT_RATE, vatIncludedIn } from "../Order/order.constant";
+import { brand } from "../../config/brand";
+import { VAT_RATE, vatIncludedIn } from "../order/order.constants";
 import { InvoiceView } from "./invoice.interface";
 
 // @react-pdf/renderer ships as ESM only (no "require" export), while this

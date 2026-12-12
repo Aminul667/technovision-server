@@ -1,10 +1,10 @@
 import { Request, Response } from "express";
-import catchAsync from "../../../shared/catchAsync";
-import sendResponse from "../../../shared/sendResponse";
+import catchAsync from "../../shared/catchAsync";
+import sendResponse from "../../shared/sendResponse";
 import httpStatus from "http-status";
 import { OrderService } from "./order.service";
-import { stripe } from "../../../lib/stripe";
-import config from "../../../config";
+import { stripe } from "../../lib/stripe";
+import config from "../../config/env";
 import { IQueryParams } from "../../interfaces/query.interface";
 import { OrderStatus } from "../../../../generated/prisma/client";
 

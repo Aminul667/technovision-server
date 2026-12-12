@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import httpStatus from "http-status";
-import catchAsync from "../../../shared/catchAsync";
-import sendResponse from "../../../shared/sendResponse";
-import ApiError from "../../error/ApiErrors";
+import catchAsync from "../../shared/catchAsync";
+import sendResponse from "../../shared/sendResponse";
+import AppError from "../../errorHelper/AppError";
 import { AdminInvitationService } from "./adminInvitation.service";
 
 const actorOf = (req: Request) => ({
@@ -65,7 +65,7 @@ const revokeInvitation = catchAsync(async (req: Request, res: Response) => {
 const verifyInvitation = catchAsync(async (req: Request, res: Response) => {
   const token = req.query.token;
   if (typeof token !== "string" || !token) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Invitation token is missing.");
+    throw new AppError(httpStatus.BAD_REQUEST, "Invitation token is missing.");
   }
   const result = await AdminInvitationService.verifyInvitation(token);
 

@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
-import catchAsync from "../../../shared/catchAsync";
-import sendResponse from "../../../shared/sendResponse";
+import catchAsync from "../../shared/catchAsync";
+import sendResponse from "../../shared/sendResponse";
 import httpStatus from "http-status";
-import ApiError from "../../error/ApiErrors";
+import AppError from "../../errorHelper/AppError";
 import { CartService } from "./cart.service";
 import { TCartOwner } from "./cart.interface";
 
@@ -35,7 +35,7 @@ const resolveCartOwner = async (req: Request): Promise<TCartOwner | null> => {
 const requireCartOwner = async (req: Request) => {
   const owner = await resolveCartOwner(req);
   if (!owner) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Cart session is missing.");
+    throw new AppError(httpStatus.BAD_REQUEST, "Cart session is missing.");
   }
   return owner;
 };

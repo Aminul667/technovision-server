@@ -8,8 +8,8 @@ import {
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import httpStatus from "http-status";
-import config from ".";
-import ApiError from "../app/error/ApiErrors";
+import config from "./env";
+import AppError from "../errorHelper/AppError";
 
 // R2 speaks the S3 API, so the AWS SDK is pointed at Cloudflare's endpoint.
 // Nothing here talks to AWS.
@@ -20,7 +20,7 @@ const getR2Config = () => {
     config.r2;
 
   if (!account_id || !access_key_id || !secret_access_key || !bucket_name || !public_url) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.INTERNAL_SERVER_ERROR,
       "File storage is not configured",
     );
@@ -97,7 +97,7 @@ export const headR2Object = async (key: string) => {
     ) {
       return null;
     }
-    throw new ApiError(
+    throw new AppError(
       httpStatus.INTERNAL_SERVER_ERROR,
       "Failed to verify uploaded file",
     );
@@ -136,7 +136,7 @@ export const deleteR2Object = async (key: string) => {
       new DeleteObjectCommand({ Bucket: bucket_name, Key: key }),
     );
   } catch {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.INTERNAL_SERVER_ERROR,
       "Failed to delete file from storage",
     );

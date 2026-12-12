@@ -1,5 +1,5 @@
 import { OrderStatus, Prisma } from "../../../../generated/prisma/client";
-import { prisma } from "../../../lib/prisma";
+import { prisma } from "../../lib/prisma";
 
 // Who made a status change. `id` is the user id for ADMIN/CUSTOMER and
 // absent for SYSTEM (Stripe webhooks, scheduled jobs).

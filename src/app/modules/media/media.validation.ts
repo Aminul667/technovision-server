@@ -4,7 +4,7 @@ import {
   MAX_MEDIA_FILE_SIZE,
   MAX_MEDIA_FILES_PER_UPLOAD,
   MEDIA_KEY_PREFIX,
-} from "../../../config/file.utils";
+} from "../../utils/file.utils";
 
 const allowedTypes = Object.keys(ALLOWED_MEDIA_TYPES);
 

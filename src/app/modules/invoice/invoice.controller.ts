@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import catchAsync from "../../../shared/catchAsync";
+import catchAsync from "../../shared/catchAsync";
 import { InvoiceService } from "./invoice.service";
 
 // Streams the invoice PDF. `?download=1` asks the browser to save it instead

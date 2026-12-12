@@ -1,5 +1,5 @@
 import z from "zod";
-import { ALLOWED_USER_STATUSES } from "./user.constant";
+import { ALLOWED_USER_STATUSES } from "./user.constants";
 
 const updateUserStatusSchema = z.object({
   body: z.object({

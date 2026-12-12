@@ -1,15 +1,15 @@
 import crypto from "crypto";
 import httpStatus from "http-status";
-import config from "../../../config";
-import { auth } from "../../../lib/auth";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
-import { UserRole } from "../../middlewares/auth";
+import config from "../../config/env";
+import { auth } from "../../lib/auth";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
+import { UserRole } from "../../middleware/auth";
 import { sendEmail } from "../../utils/email";
 import {
   INVITATION_TTL_HOURS,
   InvitationStatus,
-} from "./adminInvitation.constant";
+} from "./adminInvitation.constants";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -75,7 +75,7 @@ const assertNoAccount = async (email: string) => {
     select: { id: true },
   });
   if (existing) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.CONFLICT,
       "This email already has an account. Admin invitations must use an email that isn't registered yet.",
     );
@@ -105,7 +105,7 @@ const createInvitation = async (
     select: { id: true },
   });
   if (pending) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.CONFLICT,
       "There's already a pending invitation for this email. Resend it instead.",
     );
@@ -128,7 +128,7 @@ const createInvitation = async (
   } catch (err) {
     // Don't leave an invitation behind that nobody received.
     await prisma.adminInvitation.delete({ where: { id: invitation.id } });
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_GATEWAY,
       "Couldn't send the invitation email. Please try again.",
     );
@@ -155,16 +155,16 @@ const resendInvitation = async (
     select: { ...invitationSelect },
   });
   if (!invitation) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Invitation not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Invitation not found");
   }
   if (invitation.acceptedAt) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This invitation has already been accepted.",
     );
   }
   if (invitation.revokedAt) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This invitation was revoked. Send a new invitation instead.",
     );
@@ -182,7 +182,7 @@ const resendInvitation = async (
   try {
     await sendInvitationEmail(updated.email, updated.name, actor.name, token);
   } catch {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_GATEWAY,
       "Couldn't send the invitation email. Please try again.",
     );
@@ -197,16 +197,16 @@ const revokeInvitation = async (invitationId: string) => {
     select: { acceptedAt: true, revokedAt: true },
   });
   if (!invitation) {
-    throw new ApiError(httpStatus.NOT_FOUND, "Invitation not found");
+    throw new AppError(httpStatus.NOT_FOUND, "Invitation not found");
   }
   if (invitation.acceptedAt) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.BAD_REQUEST,
       "This invitation has already been accepted. Ban or suspend the admin instead.",
     );
   }
   if (invitation.revokedAt) {
-    throw new ApiError(httpStatus.BAD_REQUEST, "Invitation already revoked.");
+    throw new AppError(httpStatus.BAD_REQUEST, "Invitation already revoked.");
   }
 
   const updated = await prisma.adminInvitation.update({
@@ -236,21 +236,21 @@ const findUsableInvitation = async (token: string) => {
       expiresAt: true,
     },
   });
-  if (!invitation) throw new ApiError(httpStatus.BAD_REQUEST, INVALID_LINK);
+  if (!invitation) throw new AppError(httpStatus.BAD_REQUEST, INVALID_LINK);
 
   switch (getStatus(invitation)) {
     case "ACCEPTED":
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         "This invitation has already been used. Please log in.",
       );
     case "REVOKED":
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         "This invitation has been cancelled.",
       );
     case "EXPIRED":
-      throw new ApiError(
+      throw new AppError(
         httpStatus.BAD_REQUEST,
         "This invitation has expired. Ask the super admin to resend it.",
       );
@@ -279,7 +279,7 @@ const acceptInvitation = async (payload: {
     data: { acceptedAt: new Date() },
   });
   if (claimed.count !== 1) {
-    throw new ApiError(httpStatus.BAD_REQUEST, INVALID_LINK);
+    throw new AppError(httpStatus.BAD_REQUEST, INVALID_LINK);
   }
 
   let createdUserId: string | null = null;

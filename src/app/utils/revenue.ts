@@ -1,4 +1,4 @@
-import { Prisma } from "../../generated/prisma/client";
+import { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../lib/prisma";
 
 // One definition of revenue for every screen (dashboards, orders, payments,

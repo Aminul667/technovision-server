@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import httpStatus from "http-status";
-import config from "../config";
-import ApiError from "../app/error/ApiErrors";
+import config from "../config/env";
+import AppError from "../errorHelper/AppError";
 
 // Created lazily so a missing OPENAI_API_KEY never crashes server startup —
 // only the AI features are unavailable.
@@ -11,7 +11,7 @@ export const isOpenAIConfigured = () => Boolean(config.openai.api_key);
 
 export const getOpenAI = (): OpenAI => {
   if (!config.openai.api_key) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.SERVICE_UNAVAILABLE,
       "The AI assistant is not configured on this server.",
     );

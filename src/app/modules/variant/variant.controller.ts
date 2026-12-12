@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import catchAsync from "../../../shared/catchAsync";
+import catchAsync from "../../shared/catchAsync";
 import { VariantService } from "./variant.service";
-import sendResponse from "../../../shared/sendResponse";
+import sendResponse from "../../shared/sendResponse";
 import httpStatus from "http-status";
 import { IQueryParams } from "../../interfaces/query.interface";
 

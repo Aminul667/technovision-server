@@ -1,6 +1,6 @@
-import { zodToPrisma } from "../../../helpers/zPrismaUtils";
-import { prisma } from "../../../lib/prisma";
-import ApiError from "../../error/ApiErrors";
+import { zodToPrisma } from "../../utils/zPrismaUtils";
+import { prisma } from "../../lib/prisma";
+import AppError from "../../errorHelper/AppError";
 import { TBrand, TReorderBrands } from "./brand.interface";
 import httpStatus from "http-status";
 
@@ -26,7 +26,7 @@ const getBrandByIdFromDB = async (brandId: string) => {
   });
 
   if (!result) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.NOT_FOUND,
       "Brand not found with the provided ID",
     );
@@ -88,7 +88,7 @@ const reorderBrandsIntoDB = async (payload: TReorderBrands) => {
   });
 
   if (existingCount !== orderedIds.length) {
-    throw new ApiError(
+    throw new AppError(
       httpStatus.NOT_FOUND,
       "One or more brand IDs were not found",
     );
