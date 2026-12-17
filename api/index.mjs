@@ -668,8 +668,8 @@ var brand = {
   },
   phone: { label: "+44 20 0000 0000", url: "tel:+442000000000" },
   email: {
-    label: "rahathssn@gmail.com",
-    url: "mailto:rahathssn@gmail.com"
+    label: "support@technovision.example",
+    url: "mailto:support@technovision.example"
   },
   address: "123 Example Street, London, England, EC1A 1AA",
   addressLines: ["123 Example Street", "London, England, EC1A 1AA"],
@@ -690,12 +690,12 @@ var brand = {
   socials: [
     {
       label: "Facebook",
-      url: "https://www.facebook.com/people/Express-Gadgets-Limited/61592828986785/",
+      url: "https://www.facebook.com/",
       icon: "cid:tv-facebook"
     },
     {
       label: "Instagram",
-      url: "https://www.instagram.com/expressgadgetsltd",
+      url: "https://www.instagram.com/",
       icon: "cid:tv-instagram"
     }
   ]
